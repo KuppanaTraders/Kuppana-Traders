@@ -3,216 +3,813 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kuppana Traders | Casuarina Tree Dealer</title>
-  <link rel="icon" type="image/x-icon" href="IMG-20251105-WA0012.jpg">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Casuarina Tree Dealers – Buy &amp; Sell Casuarina Trees, Poles &amp; Wood | Kuppana Traders</title>
+  <meta name="description" content="Kuppana Traders – Casuarina tree dealers. We buy Casuarina trees from farmers and sell Casuarina poles and wood across Tamil Nadu, Andhra Pradesh, Karnataka &amp; Kerala. Fair prices, harvest &amp; transport support. Call +91 83007 64008." />
+  <meta name="keywords" content="Casuarina tree dealers, Casuarina buyer, Casuarina seller, Casuarina poles, Casuarina wood, Casuarina trees for sale, Savukku maram dealers, Savukku viyabari, Savukka maram, Savuka buyer, Savuka seller, Savukku kambam, Savukku kattai, சவுக்கு மரம், சவுக்கு வியாபாரி, Sarugudu, Gali mara, Kattadi maram, Tamil Nadu, Andhra Pradesh, Karnataka, Kerala" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://kuppanatraders.com/" />
+  <meta name="geo.region" content="IN-TN" />
+  <meta name="geo.placename" content="Vanur, Villupuram, Tamil Nadu" />
+  <meta name="theme-color" content="#0b3d2e" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Kuppana Traders" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:url" content="https://kuppanatraders.com/" />
+  <meta property="og:title" content="Casuarina Tree Dealers – Kuppana Traders" />
+  <meta property="og:description" content="We buy &amp; sell Casuarina trees, poles &amp; wood across Tamil Nadu, Andhra Pradesh, Karnataka &amp; Kerala." />
+  <meta property="og:image" content="https://kuppanatraders.com/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" type="image/png" href="logo-512.png" />
+  <link rel="apple-touch-icon" href="logo-512.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,600&family=Montserrat:wght@600;700;800&family=Poppins:wght@300;400;500;600&family=Noto+Sans+Tamil:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
   <script src="https://cdn.counter.dev/script.js" data-id="ce4bfea6-04c9-44d1-beb1-ce9bcd51b0fa" data-utcoffset="6"></script>
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
-    body { font-family: 'Poppins', sans-serif; background: #fdfdfd; color: #333; }
+    :root {
+      --deep: #072a20;
+      --emerald: #0b3d2e;
+      --emerald-2: #12553f;
+      --green: #16a34a;
+      --lime: #a3e635;
+      --lime-soft: #ecfccb;
+      --gold: #fbbf24;
+      --amber: #f59e0b;
+      --navy: #0f2a4a;
+      --ink: #14201b;
+      --muted: #5b6862;
+      --line: #e2e8e4;
+      --bg: #f7f9f4;
+      --shadow: 0 18px 40px rgba(7, 42, 32, 0.14);
+      --grad: linear-gradient(120deg, #a3e635 0%, #34d399 50%, #fbbf24 100%);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body { font-family: 'Poppins', system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.65; overflow-x: hidden; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 22px; }
+    section { padding: 100px 0; position: relative; }
 
-    /* Navbar */
-    nav {
-      background: #1b5e20;
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 10px 30px; position: sticky; top: 0; z-index: 1000;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px; font-size: .78rem; font-weight: 600; letter-spacing: .18em;
+      text-transform: uppercase; color: var(--green); margin-bottom: 14px;
     }
-    .logo { display: flex; align-items: center; gap: 10px; }
-    .logo img { height: 45px; width: 45px; border-radius: 50%; }
-    .logo h1 { color: #fff; font-size: 1.3rem; letter-spacing: 1px; }
+    .eyebrow::before { content: ""; width: 28px; height: 3px; border-radius: 3px; background: var(--grad); }
+    .section-title {
+      font-family: 'Fraunces', Georgia, serif; font-weight: 800; color: var(--emerald);
+      font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; margin-bottom: 16px; letter-spacing: -.01em;
+    }
+    .section-title em { font-style: italic; font-weight: 600; background: linear-gradient(120deg, #16a34a, #65a30d); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .section-lead { color: var(--muted); max-width: 640px; font-size: 1.05rem; }
+    .center { text-align: center; }
+    .center .section-lead { margin: 0 auto; }
+    .center .eyebrow::after { content: ""; width: 28px; height: 3px; border-radius: 3px; background: var(--grad); }
 
-    nav ul {
-      display: flex; list-style: none; gap: 20px;
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px; padding: 15px 28px; border-radius: 999px;
+      font-weight: 600; text-decoration: none; font-size: 1rem; transition: transform .2s, box-shadow .2s, background .2s;
     }
-    nav a {
-      color: white; text-decoration: none; padding: 8px 14px; border-radius: 6px;
-      transition: background 0.3s ease;
-    }
-    nav a:hover { background: #2e7d32; }
+    .btn:hover { transform: translateY(-3px); }
+    .btn-wa { background: #25D366; color: #fff; box-shadow: 0 10px 26px rgba(37, 211, 102, .4); }
+    .btn-wa:hover { box-shadow: 0 14px 30px rgba(37, 211, 102, .5); }
+    .btn-lime { background: var(--lime); color: var(--deep); box-shadow: 0 10px 26px rgba(163, 230, 53, .35); }
+    .btn-ghost { background: rgba(255,255,255,.08); color: #fff; border: 1px solid rgba(255,255,255,.4); backdrop-filter: blur(8px); }
+    .btn-ghost:hover { background: rgba(255,255,255,.18); }
 
-    /* Mobile Menu */
-    .menu-icon {
-      display: none; font-size: 26px; color: white; cursor: pointer;
+    /* ---------- Navbar ---------- */
+    .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; transition: background .35s, box-shadow .35s; }
+    .nav.scrolled { background: rgba(247, 249, 244, .94); backdrop-filter: saturate(160%) blur(12px); box-shadow: 0 4px 24px rgba(0,0,0,.07); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 84px; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .brand-logo {
+      background: #fff; border-radius: 14px; padding: 3px 8px; display: block; box-shadow: 0 4px 14px rgba(0, 0, 0, .18);
     }
-    @media (max-width: 768px) {
-      nav ul {
-        position: absolute; top: 65px; right: 0;
-        background: #1b5e20; flex-direction: column; width: 100%;
-        text-align: center; display: none;
+    .brand-logo img { height: 70px; width: auto; }
+    footer .brand-logo { border-radius: 18px; padding: 8px 14px; display: inline-block; }
+    footer .brand-logo img { height: 110px; }
+    .nav-links { display: flex; align-items: center; gap: 4px; list-style: none; }
+    .nav-links a {
+      text-decoration: none; font-weight: 500; font-size: .95rem; color: #fff; padding: 9px 15px; border-radius: 999px; transition: background .2s, color .2s;
+    }
+    .nav-links a:hover { background: rgba(255,255,255,.14); }
+    .nav.scrolled .nav-links a { color: var(--ink); }
+    .nav.scrolled .nav-links a:hover { background: var(--lime-soft); color: var(--emerald); }
+    .nav-links .nav-cta, .nav.scrolled .nav-links .nav-cta { background: var(--lime); color: var(--deep); margin-left: 8px; font-weight: 600; }
+    .nav-links .nav-cta:hover, .nav.scrolled .nav-links .nav-cta:hover { background: #bef264; color: var(--deep); }
+    .menu-btn { display: none; background: rgba(255,255,255,.12); border: 0; font-size: 1.3rem; color: #fff; cursor: pointer; width: 44px; height: 44px; border-radius: 12px; }
+    .nav.scrolled .menu-btn { color: var(--emerald); background: var(--lime-soft); }
+
+    @media (max-width: 900px) {
+      .menu-btn { display: block; }
+      .nav-links {
+        position: absolute; top: 84px; left: 12px; right: 12px; flex-direction: column; align-items: stretch; gap: 0;
+        background: #fff; border-radius: 18px; box-shadow: var(--shadow); padding: 10px; display: none;
       }
-      nav ul.active { display: flex; }
-      .menu-icon { display: block; }
+      .nav-links.open { display: flex; }
+      .nav-links a, .nav.scrolled .nav-links a { color: var(--ink); display: block; padding: 12px 16px; border-radius: 12px; }
+      .nav-links .nav-cta { margin: 6px 0 0; text-align: center; }
     }
 
-    /* Hero */
-    header {
-      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
-                  url('https://images.unsplash.com/photo-1595433707802-9cf38b1e7f9c?auto=format&fit=crop&w=1600&q=80')
-                  center/cover no-repeat;
-      height: 85vh; display: flex; flex-direction: column;
-      justify-content: center; align-items: center;
-      color: white; text-align: center; padding: 20px;
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative; color: #fff; min-height: min(100vh, 900px); display: flex; align-items: center; overflow: hidden;
+      background: url('images/casuarina-canopy.jpg') center/cover no-repeat;
+      padding: 130px 0 150px;
     }
-    header h2 { font-size: 2.6rem; margin-bottom: 10px; text-transform: uppercase; }
-    header p { font-size: 1.1rem; max-width: 700px; margin-bottom: 20px; }
-    header .hero-btn {
-      background: #25D366; color: #fff; padding: 12px 25px; border-radius: 30px;
-      text-decoration: none; font-weight: bold; transition: background 0.3s ease-in-out;
+    .hero::before {
+      content: ""; position: absolute; inset: 0;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(163, 230, 53, .28), transparent 45%),
+        linear-gradient(105deg, rgba(5, 34, 25, .96) 0%, rgba(7, 52, 38, .86) 42%, rgba(10, 70, 50, .45) 100%);
     }
-    header .hero-btn:hover { background: #128C7E; }
-    @media (max-width: 768px) {
-      header { height: 70vh; background-position: center; }
-      header h2 { font-size: 1.8rem; }
-      header p { font-size: 1rem; }
+    .hero .container { position: relative; display: grid; grid-template-columns: 1.1fr .9fr; gap: 50px; align-items: center; }
+    .hero .tag {
+      display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.22);
+      padding: 8px 16px; border-radius: 999px; font-size: .85rem; margin-bottom: 24px; backdrop-filter: blur(8px);
+    }
+    .hero .tags { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+    .hero .tags .tag { margin-bottom: 0; }
+    .hero .tag b { font-weight: 600; letter-spacing: .04em; }
+    .hero .tag i { color: var(--lime); }
+    .hero .tag .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 4px rgba(163,230,53,.25); animation: pulse 2s infinite; }
+    @keyframes pulse { 50% { box-shadow: 0 0 0 8px rgba(163,230,53,0); } }
+    .hero .kicker { font-size: .95rem; font-weight: 600; letter-spacing: .06em; color: var(--lime); margin-bottom: 10px; text-transform: uppercase; }
+    .hero .kicker .ta { text-transform: none; letter-spacing: 0; }
+    .hero h1 {
+      font-family: 'Fraunces', Georgia, serif; font-weight: 800; font-size: clamp(2.6rem, 6vw, 4.8rem);
+      line-height: 1.02; margin-bottom: 22px; letter-spacing: -.02em;
+    }
+    .hero h1 .hl { font-style: italic; font-weight: 600; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero p.lead { font-size: clamp(1rem, 1.6vw, 1.18rem); max-width: 540px; color: rgba(255,255,255,.86); margin-bottom: 34px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+    .hero-points { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
+    .hero-points span {
+      display: inline-flex; align-items: center; gap: 8px; font-size: .88rem; padding: 8px 14px; border-radius: 999px;
+      background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14);
+    }
+    .hero-points i { color: var(--lime); }
+
+    .collage { position: relative; height: 480px; }
+    .collage .ph { position: absolute; border-radius: 26px; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,.45); border: 6px solid rgba(255,255,255,.95); }
+    .collage .ph img { width: 100%; height: 100%; object-fit: cover; }
+    .collage .p1 { width: 66%; height: 78%; right: 4%; top: 0; transform: rotate(4deg); }
+    .collage .p2 { width: 54%; height: 52%; left: 0; bottom: 0; transform: rotate(-6deg); }
+    .collage .p1, .collage .p2 { animation: float 7s ease-in-out infinite; }
+    .collage .p2 { animation-delay: -3.5s; }
+    @keyframes float { 50% { translate: 0 -12px; } }
+    .collage .chip {
+      position: absolute; left: 18%; top: 16%; background: #fff; color: var(--ink); border-radius: 18px; padding: 12px 16px;
+      display: flex; gap: 12px; align-items: center; box-shadow: var(--shadow); font-size: .85rem; z-index: 2;
+    }
+    .collage .chip i { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; background: var(--lime-soft); color: var(--green); font-size: 1rem; }
+    .collage .chip strong { display: block; font-size: .95rem; color: var(--emerald); }
+
+    .spin-badge { position: absolute; right: -10px; bottom: 6%; width: 130px; height: 130px; z-index: 3; }
+    .spin-badge svg { width: 100%; height: 100%; animation: spin 18s linear infinite; }
+    .spin-badge .core {
+      position: absolute; inset: 28px; border-radius: 50%; background: #fff; overflow: hidden; display: grid; place-items: center; box-shadow: 0 8px 20px rgba(0,0,0,.25);
+    }
+    .spin-badge .core img { width: 62px; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .wave { position: absolute; left: 0; right: 0; bottom: -1px; line-height: 0; }
+    .wave svg { width: 100%; height: 90px; display: block; }
+
+    @media (max-width: 980px) {
+      .hero .container { grid-template-columns: 1fr; }
+      .collage { display: none; }
+      .hero { padding: 120px 0 130px; }
     }
 
-    section { padding: 60px 20px; max-width: 1200px; margin: auto; }
-    h2 { color: #1b5e20; text-align: center; margin-bottom: 40px; font-size: 2rem; }
+    /* ---------- Ticker ---------- */
+    .ticker { background: var(--bg); padding: 10px 0 0; overflow: hidden; }
+    .ticker-track { display: flex; gap: 0; width: max-content; animation: marquee 32s linear infinite; }
+    .ticker-track span {
+      font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: clamp(1.4rem, 3vw, 2.2rem); color: var(--emerald);
+      padding: 0 26px; display: inline-flex; align-items: center; gap: 52px; white-space: nowrap;
+    }
+    .ticker-track span::after { content: "✦"; color: var(--green); font-size: .7em; }
+    .ticker-track span:nth-child(even) { -webkit-text-stroke: 1.5px var(--emerald); color: transparent; }
+    @keyframes marquee { to { transform: translateX(-50%); } }
 
-    /* About */
-    .about-container { display: flex; flex-wrap: wrap; gap: 40px; align-items: center; }
-    .about-container img {
-      flex: 1 1 400px; width: 100%; border-radius: 12px;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    /* ---------- Trust ---------- */
+    .trust { padding: 60px 0 20px; }
+    .trust-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .trust-item {
+      background: #fff; border-radius: 22px; padding: 26px 22px; border: 1px solid var(--line); position: relative; overflow: hidden;
+      transition: transform .25s, box-shadow .25s;
     }
-    .about-text { flex: 1 1 500px; }
-    .about-text h3 { color: #1b5e20; margin-bottom: 10px; }
-    .about-text p { line-height: 1.7; margin-bottom: 10px; }
-    .founder {
-      margin-top: 30px; display: flex; align-items: center; gap: 20px;
-    }
-    .founder img {
-      width: 50%; height: 50%; border-radius: 50%; object-fit: cover; border: 3px solid #2e7d32;
-    }
-    .founder-info h4 { color: #1b5e20; margin-bottom: 5px; }
-    .govt-tag {
-      background: #e8f5e9; padding: 12px 15px; border-left: 5px solid #2e7d32; border-radius: 8px;
-      margin-top: 20px; line-height: 1.6;
-    }
+    .trust-item:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    .trust-item::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--grad); transform: scaleX(0); transform-origin: left; transition: transform .35s; }
+    .trust-item:hover::after { transform: scaleX(1); }
+    .trust-item .ic { width: 50px; height: 50px; border-radius: 15px; display: grid; place-items: center; font-size: 1.25rem; margin-bottom: 16px; color: #fff; }
+    .trust-item:nth-child(1) .ic { background: linear-gradient(135deg, #16a34a, #65a30d); }
+    .trust-item:nth-child(2) .ic { background: linear-gradient(135deg, #f59e0b, #fbbf24); }
+    .trust-item:nth-child(3) .ic { background: linear-gradient(135deg, #0d9488, #34d399); }
+    .trust-item:nth-child(4) .ic { background: linear-gradient(135deg, #1e40af, #3b82f6); }
+    .trust-item strong { display: block; font-weight: 600; color: var(--emerald); font-size: 1.05rem; }
+    .trust-item span { font-size: .9rem; color: var(--muted); }
+    @media (max-width: 900px) { .trust-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .trust-grid { grid-template-columns: 1fr; } }
 
-    /* Services */
-    .services {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px;
+    /* ---------- About ---------- */
+    .about-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 70px; align-items: center; }
+    .about-media { position: relative; height: 540px; }
+    .about-media .big { position: absolute; inset: 0 18% 12% 0; border-radius: 200px 200px 28px 28px; overflow: hidden; box-shadow: var(--shadow); }
+    .about-media .small {
+      position: absolute; right: 0; bottom: 0; width: 46%; aspect-ratio: 1; border-radius: 50%; overflow: hidden;
+      border: 8px solid var(--bg); box-shadow: var(--shadow);
     }
+    .about-media img { width: 100%; height: 100%; object-fit: cover; }
+    .about-media .leaf-blob {
+      position: absolute; left: -40px; top: -30px; width: 180px; height: 180px; border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%;
+      background: var(--lime); opacity: .55; z-index: -1; filter: blur(2px);
+    }
+    .about-media .stamp {
+      position: absolute; left: -10px; bottom: 30px; background: var(--emerald); color: #fff; border-radius: 20px; padding: 10px;
+      display: flex; align-items: center; gap: 12px; box-shadow: var(--shadow);
+    }
+    .about-media .stamp .lg { border-radius: 14px; background: #fff; display: block; padding: 6px 10px; }
+    .about-media .stamp .lg img { height: 96px; width: auto; }
+    .about-media .stamp strong { display: block; font-family: 'Montserrat', sans-serif; letter-spacing: .1em; font-size: .95rem; }
+    .about-media .stamp span { font-size: .78rem; color: rgba(255,255,255,.75); }
+    .about-text p { color: var(--muted); margin-bottom: 16px; font-size: 1.03rem; }
+    .about-text p b { color: var(--ink); }
+    .cert {
+      display: flex; gap: 18px; align-items: center; border-radius: 20px; padding: 20px 22px; margin-top: 28px; color: #fff;
+      background: linear-gradient(120deg, var(--emerald), var(--emerald-2)); position: relative; overflow: hidden;
+    }
+    .cert::after { content: ""; position: absolute; right: -40px; top: -40px; width: 140px; height: 140px; border-radius: 50%; background: rgba(163,230,53,.18); }
+    .cert .ci { flex: none; width: 52px; height: 52px; border-radius: 14px; background: var(--lime); color: var(--deep); display: grid; place-items: center; font-size: 1.4rem; }
+    .cert small { display: block; color: rgba(255,255,255,.72); font-size: .82rem; }
+    .cert strong { display: block; font-size: 1.25rem; letter-spacing: .05em; color: #fff; word-break: break-all; }
+    .cert small.gst { margin-top: 8px; }
+    .about-list { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; margin-top: 22px; }
+    .about-list li { display: flex; gap: 10px; align-items: center; font-size: .95rem; font-weight: 500; }
+    .about-list i { color: var(--green); }
+    @media (max-width: 980px) {
+      .about-grid { grid-template-columns: 1fr; gap: 50px; }
+      .about-media { height: 420px; max-width: 520px; width: 100%; margin: 0 auto; }
+    }
+    @media (max-width: 520px) { .about-list { grid-template-columns: 1fr; } .about-media { height: 360px; } }
+
+    /* ---------- Services ---------- */
+    .services-sec { background: var(--emerald); color: #fff; overflow: hidden; }
+    .services-sec::before {
+      content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 10% 0%, rgba(163,230,53,.18), transparent 40%), radial-gradient(circle at 90% 100%, rgba(251,191,36,.14), transparent 40%);
+    }
+    .services-sec .container { position: relative; }
+    .services-sec .section-title { color: #fff; }
+    .services-sec .section-title em { background: var(--grad); -webkit-background-clip: text; background-clip: text; }
+    .services-sec .section-lead { color: rgba(255,255,255,.75); }
+    .services-sec .eyebrow { color: var(--lime); }
+    .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-top: 56px; }
     .card {
-      background: #fff; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-      padding: 25px; text-align: center; transition: 0.3s;
+      background: #fff; color: var(--ink); border-radius: 26px; overflow: hidden; display: flex; flex-direction: column;
+      transition: transform .3s, box-shadow .3s;
     }
-    .card:hover { transform: translateY(-8px); box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
-    .card h3 { color: #2e7d32; margin-bottom: 10px; }
+    .card:hover { transform: translateY(-10px) rotate(-.4deg); box-shadow: 0 30px 50px rgba(0,0,0,.3); }
+    .card .media { position: relative; height: 200px; overflow: hidden; }
+    .card .media img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+    .card:hover .media img { transform: scale(1.08); }
+    .card .num {
+      position: absolute; top: 14px; left: 14px; background: rgba(255,255,255,.92); color: var(--emerald); font-weight: 700;
+      font-size: .8rem; padding: 5px 12px; border-radius: 999px; letter-spacing: .08em;
+    }
+    .card .icon {
+      position: absolute; right: 18px; bottom: -26px; width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; font-size: 1.35rem;
+      background: var(--lime); color: var(--deep); box-shadow: 0 10px 20px rgba(0,0,0,.18); z-index: 2;
+    }
+    .card:nth-child(2) .icon { background: var(--gold); }
+    .card:nth-child(3) .icon { background: #5eead4; }
+    .card .media { overflow: visible; }
+    .card .media .clip { position: absolute; inset: 0; overflow: hidden; }
+    .card .body { padding: 34px 26px 28px; flex: 1; }
+    .card h3 { font-size: 1.25rem; color: var(--emerald); margin-bottom: 10px; font-weight: 600; }
+    .card p { color: var(--muted); font-size: .96rem; }
+    .card ul { list-style: none; margin-top: 16px; display: grid; gap: 6px; }
+    .card li { font-size: .9rem; display: flex; gap: 10px; align-items: center; }
+    .card li i { color: var(--green); font-size: .85rem; }
+    @media (max-width: 980px) { .services { grid-template-columns: 1fr; max-width: 560px; margin-left: auto; margin-right: auto; } }
 
-    /* Gallery */
-    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; }
-    .gallery-item { position: relative; overflow: hidden; border-radius: 12px; }
-    .gallery-item img { width: 100%; height: 230px; object-fit: cover; transition: transform 0.4s ease; }
-    .gallery-item:hover img { transform: scale(1.1); }
-    .gallery-caption {
-      position: absolute; bottom: 0; left: 0; right: 0;
-      background: rgba(0,0,0,0.6); color: #fff; text-align: center; padding: 8px; font-size: 0.9rem;
+    /* ---------- Why Casuarina ---------- */
+    .why { padding: 0; }
+    .why-wrap {
+      position: relative; border-radius: 34px; overflow: hidden; color: #fff; padding: 80px 60px; margin-top: 100px;
+      background: url('images/casuarina-avenue.jpg') center/cover;
+    }
+    .why-wrap::before { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, rgba(5, 34, 25, .93) 0%, rgba(5, 34, 25, .78) 55%, rgba(5, 34, 25, .45) 100%); }
+    .why-wrap > * { position: relative; }
+    .why-wrap .section-title { color: #fff; max-width: 620px; }
+    .why-wrap .eyebrow { color: var(--lime); }
+    .why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 44px; }
+    .why-item { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); border-radius: 22px; padding: 24px 20px; backdrop-filter: blur(10px); transition: background .25s, transform .25s; }
+    .why-item:hover { background: rgba(255,255,255,.14); transform: translateY(-4px); }
+    .why-item i { font-size: 1.5rem; color: var(--lime); margin-bottom: 14px; display: block; }
+    .why-item h4 { font-size: 1.05rem; font-weight: 600; margin-bottom: 6px; }
+    .why-item p { font-size: .9rem; color: rgba(255,255,255,.78); }
+    @media (max-width: 980px) { .why-grid { grid-template-columns: repeat(2, 1fr); } .why-wrap { padding: 60px 28px; background-attachment: scroll; } }
+    @media (max-width: 560px) { .why-grid { grid-template-columns: 1fr; } .why-wrap { border-radius: 24px; } }
+
+    /* ---------- Process ---------- */
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 60px; position: relative; }
+    .steps::before {
+      content: ""; position: absolute; top: 34px; left: 12%; right: 12%; height: 3px; border-radius: 3px;
+      background: repeating-linear-gradient(90deg, var(--green) 0 10px, transparent 10px 20px); opacity: .5;
+    }
+    .step { position: relative; text-align: center; padding: 0 10px; }
+    .step .n {
+      width: 70px; height: 70px; border-radius: 22px; margin: 0 auto 20px; display: grid; place-items: center; position: relative;
+      font-family: 'Fraunces', Georgia, serif; font-size: 1.7rem; font-weight: 800; color: var(--deep); background: var(--grad);
+      box-shadow: 0 12px 24px rgba(22, 163, 74, .25); transform: rotate(-6deg); transition: transform .3s;
+    }
+    .step:hover .n { transform: rotate(0) scale(1.06); }
+    .step h4 { color: var(--emerald); font-size: 1.1rem; margin-bottom: 6px; font-weight: 600; }
+    .step p { color: var(--muted); font-size: .93rem; }
+    @media (max-width: 900px) { .steps { grid-template-columns: repeat(2, 1fr); row-gap: 40px; } .steps::before { display: none; } }
+    @media (max-width: 520px) { .steps { grid-template-columns: 1fr; } }
+
+    /* ---------- Gallery ---------- */
+    .gallery-sec { background: linear-gradient(180deg, var(--bg), #eef6e4); }
+    .tabs { display: flex; justify-content: center; gap: 10px; margin-top: 34px; flex-wrap: wrap; }
+    .tabs button {
+      border: 1px solid var(--line); background: #fff; color: var(--ink); padding: 10px 20px; border-radius: 999px; font: inherit; font-weight: 500;
+      cursor: pointer; transition: all .2s;
+    }
+    .tabs button.active { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+    .gallery { columns: 3; column-gap: 16px; margin-top: 36px; }
+    .g-item {
+      break-inside: avoid; margin-bottom: 16px; position: relative; overflow: hidden; border-radius: 22px; cursor: zoom-in; background: #dfe8d8;
+    }
+    .g-item.hide { display: none; }
+    .g-item img { width: 100%; height: auto; transition: transform .6s ease, filter .4s; }
+    .g-item:hover img { transform: scale(1.05); filter: saturate(1.15); }
+    .g-item figcaption {
+      position: absolute; left: 12px; bottom: 12px; padding: 7px 14px; border-radius: 999px; font-size: .82rem; font-weight: 500;
+      background: rgba(255,255,255,.92); color: var(--emerald); backdrop-filter: blur(6px);
+    }
+    .g-item .kind { position: absolute; top: 12px; right: 12px; font-size: .7rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: var(--lime); color: var(--deep); }
+    @media (max-width: 900px) { .gallery { columns: 2; } }
+    @media (max-width: 520px) { .gallery { columns: 1; } }
+
+    .lightbox {
+      position: fixed; inset: 0; background: rgba(3, 18, 12, .93); display: none; align-items: center; justify-content: center;
+      z-index: 200; padding: 24px; flex-direction: column; gap: 14px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-height: 80vh; max-width: 92vw; border-radius: 16px; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+    .lightbox p { color: #fff; font-size: .95rem; }
+    .lightbox button {
+      position: absolute; top: 18px; right: 22px; background: rgba(255,255,255,.14); color: #fff; border: 0; width: 46px; height: 46px;
+      border-radius: 50%; font-size: 1.2rem; cursor: pointer;
     }
 
-    /* Contact */
-    .contact-info { text-align: center; line-height: 2; font-size: 1.05rem; }
-    .contact-info a { color: #2e7d32; text-decoration: none; font-weight: 600; }
+    /* ---------- Contact ---------- */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 34px; margin-top: 56px; }
+    .contact-cards { display: grid; gap: 16px; }
+    .c-card {
+      display: flex; gap: 18px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 22px;
+      padding: 20px 22px; text-decoration: none; transition: transform .2s, box-shadow .2s, border-color .2s;
+    }
+    a.c-card:hover { transform: translateX(6px); box-shadow: var(--shadow); border-color: #bbf7d0; }
+    .c-card .ic { flex: none; width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; color: #fff; font-size: 1.2rem; }
+    .c-card:nth-child(1) .ic { background: linear-gradient(135deg, #16a34a, #65a30d); }
+    .c-card:nth-child(2) .ic { background: #25D366; }
+    .c-card:nth-child(3) .ic { background: linear-gradient(135deg, #f59e0b, #fbbf24); }
+    .c-card:nth-child(4) .ic { background: linear-gradient(135deg, #0d9488, #34d399); }
+    .c-card small { display: block; color: var(--muted); font-size: .82rem; }
+    .c-card strong { color: var(--ink); font-weight: 600; font-size: 1.02rem; word-break: break-word; }
+    .map { position: relative; z-index: 0; isolation: isolate; border-radius: 26px; overflow: hidden; box-shadow: var(--shadow); border: 6px solid #fff; background: #fff; display: flex; flex-direction: column; }
+    #officeMap { position: relative; flex: 1; min-height: 360px; background: #e6efe3; }
+    .map-card { background: #fff; padding: 14px 10px 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .mc-text { min-width: 0; }
+    .mc-text strong { display: block; color: var(--emerald); font-size: .98rem; }
+    .mc-text span { display: block; color: var(--muted); font-size: .82rem; }
+    .mc-btns { display: flex; gap: 8px; flex: none; }
+    .mc-btn { display: inline-flex; align-items: center; gap: 8px; background: var(--emerald); color: #fff; text-decoration: none; font-weight: 600; font-size: .88rem; padding: 10px 16px; border-radius: 999px; }
+    .mc-btn.ghost { background: var(--lime-soft); color: var(--emerald); padding: 10px 13px; }
+    .office-pin { width: 46px; height: 46px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--emerald); border: 3px solid #fff; box-shadow: 0 6px 14px rgba(0,0,0,.35); display: grid; place-items: center; }
+    .office-pin img { width: 30px; height: 30px; border-radius: 50%; background: #fff; transform: rotate(45deg); }
+    @media (max-width: 520px) { .map { border-radius: 22px; } #officeMap { min-height: 300px; } .mc-btns { width: 100%; } .mc-btns .mc-btn:not(.ghost) { flex: 1; justify-content: center; } }
+    @media (max-width: 900px) { .contact-grid { grid-template-columns: 1fr; } }
 
-    /* Footer */
-    footer {
-      background: linear-gradient(45deg, #1b5e20, #388e3c);
-      color: white; text-align: center; padding: 25px 10px;
+    .cta-band {
+      margin-top: 80px; color: #fff; border-radius: 32px; overflow: hidden; position: relative;
+      padding: 56px 50px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+      background: url('images/casuarina-foliage.jpg') center/cover;
+    }
+    .cta-band::before { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, rgba(7, 42, 32, .95), rgba(18, 85, 63, .8)); }
+    .cta-band > * { position: relative; }
+    .cta-band h3 { font-family: 'Fraunces', Georgia, serif; font-weight: 800; font-size: clamp(1.6rem, 3vw, 2.3rem); margin-bottom: 6px; line-height: 1.15; }
+    .cta-band h3 em { font-style: italic; font-weight: 600; color: var(--lime); }
+    .cta-band p { color: rgba(255,255,255,.82); }
+    @media (max-width: 560px) { .cta-band { padding: 40px 26px; } }
+
+    /* ---------- Footer ---------- */
+    footer { background: var(--deep); color: rgba(255,255,255,.75); padding: 0 0 28px; font-size: .92rem; position: relative; margin-top: 100px; }
+    .tree-line { line-height: 0; transform: translateY(-99%); position: absolute; left: 0; right: 0; top: 0; }
+    .tree-line { overflow: hidden; }
+    .tree-line svg { width: 100%; min-width: 1100px; height: 70px; display: block; position: relative; left: 50%; transform: translateX(-50%); }
+    .foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; padding-top: 50px; }
+    footer h5 { color: #fff; font-size: .98rem; margin-bottom: 14px; font-weight: 600; }
+    footer ul { list-style: none; }
+    footer li { padding: 4px 0; }
+    footer a { text-decoration: none; color: rgba(255,255,255,.75); transition: color .2s; }
+    footer a:hover { color: var(--lime); }
+    .foot-about { margin-top: 16px; max-width: 360px; }
+    .foot-bottom { border-top: 1px solid rgba(255,255,255,.1); margin-top: 40px; padding-top: 22px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: .85rem; }
+    .credits { margin-top: 18px; font-size: .74rem; color: rgba(255,255,255,.45); line-height: 1.6; }
+    .credits a { color: rgba(255,255,255,.55); text-decoration: underline; }
+    @media (max-width: 760px) { .foot-grid { grid-template-columns: 1fr; gap: 28px; } }
+
+    /* ---------- Floating ---------- */
+    .fab {
+      position: fixed; right: 20px; bottom: 20px; width: 60px; height: 60px; border-radius: 50%; background: #25D366; color: #fff;
+      display: grid; place-items: center; font-size: 1.8rem; text-decoration: none; z-index: 100; box-shadow: 0 10px 25px rgba(37, 211, 102, .45);
+      transition: transform .2s;
+    }
+    .fab::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #25D366; animation: ring 2.4s infinite; }
+    @keyframes ring { from { transform: scale(1); opacity: .8; } to { transform: scale(1.6); opacity: 0; } }
+    .fab:hover { transform: scale(1.08); }
+    .to-top {
+      position: fixed; right: 27px; bottom: 94px; width: 46px; height: 46px; border-radius: 50%; background: var(--emerald); color: #fff;
+      display: grid; place-items: center; text-decoration: none; z-index: 100; opacity: 0; pointer-events: none; transition: opacity .3s, transform .2s;
+    }
+    .to-top.show { opacity: 1; pointer-events: auto; }
+    .to-top:hover { transform: translateY(-3px); }
+
+    /* ---------- Savukku / regions ---------- */
+    .sv-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 50px; align-items: start; }
+    .sv-text p { color: var(--muted); margin-bottom: 14px; font-size: 1.03rem; }
+    .sv-text p b { color: var(--ink); }
+    .ta { font-family: 'Noto Sans Tamil', 'Poppins', sans-serif; }
+    .ta-line { font-size: 1.05rem; color: var(--emerald); font-weight: 500; background: var(--lime-soft); border-left: 4px solid var(--green); border-radius: 12px; padding: 14px 18px; margin: 18px 0; }
+    .products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 22px; }
+    .product { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 18px 16px; text-align: center; }
+    .product i { font-size: 1.4rem; color: var(--green); margin-bottom: 8px; }
+    .product strong { display: block; color: var(--emerald); }
+    .product span { font-size: .85rem; color: var(--muted); }
+    .states { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .state {
+      border-radius: 22px; padding: 22px 20px; color: #fff; position: relative; overflow: hidden; min-height: 150px;
+      background: linear-gradient(135deg, var(--emerald), var(--emerald-2));
+    }
+    .state:nth-child(2) { background: linear-gradient(135deg, #b45309, #f59e0b); }
+    .state:nth-child(3) { background: linear-gradient(135deg, #0f766e, #14b8a6); }
+    .state:nth-child(4) { background: linear-gradient(135deg, #3f6212, #65a30d); }
+    .state::after { content: "\f3c5"; font-family: "Font Awesome 6 Free"; font-weight: 900; position: absolute; right: 14px; bottom: -6px; font-size: 4.2rem; opacity: .14; }
+    .state { display: flex; flex-direction: column; justify-content: flex-end; }
+    .state h3 { font-size: 1.3rem; font-weight: 600; margin-bottom: 4px; }
+    .state .local { font-size: 1.05rem; font-weight: 600; color: #fff; opacity: .95; }
+    .state small { display: block; font-size: .82rem; opacity: .85; margin-top: 6px; }
+    @media (max-width: 980px) { .sv-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 520px) { .products { grid-template-columns: 1fr; } .states { grid-template-columns: 1fr; } }
+
+    /* ---------- FAQ ---------- */
+    .faq { max-width: 860px; margin: 50px auto 0; display: grid; gap: 14px; }
+    .faq details { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 4px 22px; transition: box-shadow .2s, border-color .2s; }
+    .faq details[open] { box-shadow: var(--shadow); border-color: #bbf7d0; }
+    .faq summary { cursor: pointer; list-style: none; padding: 16px 0; font-weight: 600; color: var(--emerald); display: flex; justify-content: space-between; gap: 16px; align-items: center; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; font-size: 1.5rem; font-weight: 400; color: var(--green); transition: transform .2s; }
+    .faq details[open] summary::after { transform: rotate(45deg); }
+    .faq details p { color: var(--muted); padding-bottom: 18px; }
+    .faq .ta { display: block; font-weight: 500; font-size: .92rem; color: var(--muted); margin-top: 2px; }
+
+    /* ---------- Enquiry ---------- */
+    .enq-sec { background: linear-gradient(180deg, var(--bg), #eef6e4); }
+    .enq-card { background: #fff; border-radius: 30px; box-shadow: 0 30px 60px rgba(7, 42, 32, .14); border: 1px solid var(--line); overflow: hidden; display: grid; grid-template-columns: 1.05fr .95fr; margin-top: 50px; }
+    .enq-left { padding: 34px 34px 30px; }
+    .fs { margin-bottom: 8px; }
+    .fs + .fs { border-top: 1px dashed var(--line); padding-top: 18px; }
+    .fs-title { display: flex; align-items: center; gap: 10px; font-weight: 600; color: var(--emerald); margin-bottom: 14px; font-size: 1.02rem; }
+    .fs-title span { width: 28px; height: 28px; border-radius: 9px; background: var(--grad); color: var(--deep); display: grid; place-items: center; font-size: .85rem; font-weight: 700; }
+    .fs-title em, .field label em { color: #dc2626; font-style: normal; }
+    .enq-form .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: .85rem; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+    .ctl {
+      display: flex; align-items: center; gap: 10px; background: var(--bg); border: 1.5px solid var(--line); border-radius: 14px; padding: 0 14px;
+      transition: border-color .2s, box-shadow .2s, background .2s;
+    }
+    .ctl:focus-within { border-color: var(--green); background: #fff; box-shadow: 0 0 0 4px rgba(22,163,74,.12); }
+    .ctl > i { color: var(--green); font-size: .95rem; width: 16px; text-align: center; }
+    .ctl input, .ctl textarea { flex: 1; min-width: 0; border: 0; background: transparent; font: inherit; font-size: 1rem; color: var(--ink); padding: 13px 0; outline: none; }
+    .ctl textarea { min-height: 76px; resize: vertical; }
+    .ta-ctl { align-items: flex-start; }
+    .ta-ctl > i { margin-top: 16px; }
+    .ctl .pre { font-weight: 600; color: var(--emerald); border-right: 1.5px solid var(--line); padding-right: 10px; }
+    .ctl .suf { font-size: .85rem; color: var(--muted); }
+    .field.invalid .ctl { border-color: #ef4444; background: #fff7f7; }
+    .err { color: #dc2626; font-size: .8rem; margin-top: 5px; display: none; }
+    .field.invalid .err { display: block; }
+    .amt-hint { margin-top: 7px; font-size: .88rem; color: var(--muted); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .amt-hint b { color: var(--emerald); }
+    .amt-hint.live { color: var(--emerald); font-weight: 500; }
+    .amt-hint.live b { background: var(--lime-soft); padding: 2px 10px; border-radius: 999px; }
+    .loc-status { display: flex; gap: 10px; align-items: center; padding: 12px 14px; border-radius: 14px; background: #fff7ed; color: #9a3412; font-size: .9rem; border: 1.5px dashed #fdba74; }
+    .loc-status.ok { background: #f0fdf4; color: #14532d; border: 1.5px solid #86efac; }
+    .loc-status small { display: block; opacity: .75; font-size: .78rem; }
+    .field.invalid .loc-status { border-color: #ef4444; }
+    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .submit-btn { width: 100%; justify-content: center; border: 0; cursor: pointer; font: inherit; font-weight: 600; font-size: 1.05rem; padding: 16px 28px; margin-top: 6px; }
+    .submit-btn[disabled] { opacity: .6; cursor: wait; }
+    .privacy { font-size: .8rem; color: var(--muted); text-align: center; margin-top: 12px; }
+    .privacy i { color: var(--green); }
+    .form-msg { margin-top: 14px; padding: 12px 16px; border-radius: 12px; font-size: .92rem; display: none; }
+    .form-msg.ok { display: block; background: #dcfce7; color: #14532d; }
+    .form-msg.err { display: block; background: #fee2e2; color: #7f1d1d; }
+    .enq-done { text-align: center; padding: 60px 20px; }
+    .enq-done .done-ic { width: 84px; height: 84px; border-radius: 50%; margin: 0 auto 20px; display: grid; place-items: center; font-size: 2.2rem; color: var(--deep); background: var(--grad); box-shadow: 0 14px 30px rgba(22,163,74,.3); }
+    .enq-done h3 { font-family: 'Fraunces', Georgia, serif; font-size: 2rem; color: var(--emerald); margin-bottom: 8px; }
+    .enq-done p { color: var(--muted); margin-bottom: 24px; }
+    .btn-dark-outline { border: 1.5px solid var(--emerald); color: var(--emerald); background: transparent; cursor: pointer; font: inherit; font-weight: 600; }
+    .enq-map { position: relative; z-index: 0; isolation: isolate; min-height: 600px; background: #dfe8d8; }
+    .enq-map #pickMap { position: absolute; inset: 0; }
+    .map-top { position: absolute; z-index: 500; top: 12px; left: 56px; right: 12px; display: flex; gap: 8px; flex-wrap: wrap; pointer-events: none; }
+    .map-top > * { pointer-events: auto; }
+    .map-search { flex: 1; min-width: 200px; display: flex; align-items: center; gap: 8px; background: #fff; border-radius: 999px; padding: 4px 4px 4px 14px; box-shadow: 0 6px 16px rgba(0,0,0,.2); }
+    .map-search i { color: var(--green); }
+    .map-search input { flex: 1; min-width: 0; border: 0; outline: none; font: inherit; font-size: .9rem; background: transparent; }
+    .map-search button { border: 0; background: var(--emerald); color: #fff; border-radius: 999px; padding: 7px 14px; font: inherit; font-size: .85rem; cursor: pointer; }
+    .map-pill { background: #fff; border-radius: 999px; padding: 9px 14px; font-size: .85rem; font-weight: 500; box-shadow: 0 6px 16px rgba(0,0,0,.2); display: inline-flex; gap: 8px; align-items: center; }
+    .loc-btn { border: 0; cursor: pointer; font: inherit; font-size: .85rem; background: var(--emerald); color: #fff; }
+    .loc-btn i { color: var(--lime); }
+    .coords { position: absolute; z-index: 500; left: 12px; bottom: 12px; background: rgba(7,42,32,.88); color: #fff; padding: 8px 14px; border-radius: 12px; font-size: .82rem; }
+    .coords i { color: var(--lime); }
+    @media (max-width: 980px) { .enq-card { grid-template-columns: 1fr; } .enq-map { min-height: 440px; order: -1; } }
+    @media (max-width: 520px) { .enq-left { padding: 26px 18px; } .enq-form .row2 { grid-template-columns: 1fr; gap: 0; } }
+
+    /* ---------- Mobile action bar ---------- */
+    .mbar { display: none; }
+    @media (max-width: 700px) {
+      .mbar {
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 120; display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 8px;
+        padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: rgba(255,255,255,.97); backdrop-filter: blur(10px); box-shadow: 0 -6px 20px rgba(0,0,0,.1);
+      }
+      .mbar a { display: flex; align-items: center; justify-content: center; gap: 7px; padding: 12px 6px; border-radius: 14px; font-weight: 600; font-size: .9rem; text-decoration: none; }
+      .mbar .m-call { background: var(--lime-soft); color: var(--emerald); }
+      .mbar .m-wa { background: #25D366; color: #fff; }
+      .mbar .m-enq { background: var(--emerald); color: #fff; }
+      .fab { display: none; }
+      .to-top { bottom: 86px; }
+      body { padding-bottom: 72px; }
     }
 
-    /* Floating Buttons */
-    .whatsapp, .top-btn {
-      position: fixed; bottom: 20px; right: 20px; border-radius: 50%;
-      width: 55px; height: 55px; display: flex; justify-content: center; align-items: center;
-      font-size: 25px; color: #fff; text-decoration: none; z-index: 100;
+    /* ---------- Admin ---------- */
+    .admin { position: fixed; inset: 0; z-index: 300; background: var(--bg); overflow-y: auto; display: none; }
+    .admin.open { display: block; }
+    body.admin-open { overflow: hidden; }
+    body.admin-open .mbar { display: none; }
+    .admin-bar { position: sticky; top: 0; z-index: 2; background: var(--deep); color: #fff; }
+    .admin-bar .container { display: flex; align-items: center; justify-content: space-between; height: 70px; gap: 12px; }
+    .admin-bar .ttl { display: flex; align-items: center; gap: 12px; font-weight: 600; }
+    .admin-bar .ttl img { height: 46px; background: #fff; border-radius: 10px; padding: 2px 6px; }
+    .admin-bar .acts { display: flex; gap: 8px; }
+    .a-btn { border: 0; cursor: pointer; font: inherit; font-size: .9rem; font-weight: 500; padding: 9px 16px; border-radius: 999px; background: rgba(255,255,255,.12); color: #fff; text-decoration: none; display: inline-flex; gap: 8px; align-items: center; }
+    .a-btn:hover { background: rgba(255,255,255,.22); }
+    .a-btn.lime { background: var(--lime); color: var(--deep); }
+    .login-box { max-width: 420px; margin: 80px auto; background: #fff; border-radius: 26px; padding: 36px 32px; box-shadow: var(--shadow); border: 1px solid var(--line); }
+    .login-box h2 { font-family: 'Fraunces', Georgia, serif; color: var(--emerald); font-size: 1.8rem; margin-bottom: 6px; }
+    .login-box p { color: var(--muted); font-size: .92rem; margin-bottom: 22px; }
+    .dash { padding: 34px 0 60px; display: none; }
+    .dash.show { display: block; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 22px; }
+    .stat { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; }
+    .stat small { color: var(--muted); font-size: .8rem; display: block; }
+    .stat strong { font-size: 1.5rem; color: var(--emerald); }
+    .dash-tools { display: flex; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+    .dash-tools input { flex: 1; min-width: 220px; font: inherit; padding: 11px 16px; border-radius: 999px; border: 1.5px solid var(--line); background: #fff; }
+    .tbl-wrap { background: #fff; border: 1px solid var(--line); border-radius: 20px; overflow-x: auto; }
+    table.enq { width: 100%; border-collapse: collapse; font-size: .9rem; min-width: 900px; }
+    table.enq th { text-align: left; background: var(--lime-soft); color: var(--emerald); font-weight: 600; padding: 12px 14px; white-space: nowrap; }
+    table.enq td { padding: 12px 14px; border-top: 1px solid var(--line); vertical-align: top; }
+    table.enq td.num { white-space: nowrap; }
+    table.enq td.amt { font-weight: 600; color: var(--emerald); white-space: nowrap; }
+    .loc-link { display: inline-flex; gap: 6px; align-items: center; background: var(--emerald); color: #fff; text-decoration: none; padding: 7px 12px; border-radius: 999px; font-size: .82rem; white-space: nowrap; }
+    .loc-link:hover { background: var(--emerald-2); }
+    .empty { padding: 40px; text-align: center; color: var(--muted); }
+    @media (max-width: 760px) { .stats { grid-template-columns: repeat(2, 1fr); } .admin-bar .ttl span { display: none; } }
+
+    /* ---------- Reveal ---------- */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .ticker-track, .spin-badge svg, .collage .ph, .fab::after { animation: none; }
     }
-    .whatsapp { background: #25D366; right: 20px; }
-    .top-btn { background: #2e7d32; right: 90px; display: none; }
-    .whatsapp:hover, .top-btn:hover { transform: scale(1.1); }
   </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "@id": "https://kuppanatraders.com/#business",
+    "name": "Kuppana Traders",
+    "alternateName": ["Kuppana Traders – Casuarina Tree Dealers", "Savukku Maram Dealers", "சவுக்கு மரம் வியாபாரி"],
+    "description": "Casuarina tree dealers. We buy Casuarina trees from farmers and sell Casuarina poles, wood and timber across Tamil Nadu, Andhra Pradesh, Karnataka and Kerala.",
+    "url": "https://kuppanatraders.com/",
+    "logo": "https://kuppanatraders.com/logo.png",
+    "image": "https://kuppanatraders.com/IMG-20251105-WA0016.jpg",
+    "telephone": "+91-8300764008",
+    "email": "kuppanatraderss@gmail.com",
+    "taxID": "33EPMPR7651D1ZL",
+    "identifier": {"@type": "PropertyValue", "propertyID": "UDYAM", "value": "TN-31-0087934"},
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "84, Pillaiyar Kovil Street, Koraikeni",
+      "addressLocality": "Vanur",
+      "addressRegion": "Tamil Nadu",
+      "postalCode": "605501",
+      "addressCountry": "IN"
+    },
+    "geo": {"@type": "GeoCoordinates", "latitude": 12.0342423, "longitude": 79.6276741},
+    "hasMap": "https://www.google.com/maps/search/?api=1&query=12.0342423,79.6276741",
+    "areaServed": [
+      {"@type": "State", "name": "Tamil Nadu"},
+      {"@type": "State", "name": "Andhra Pradesh"},
+      {"@type": "State", "name": "Karnataka"},
+      {"@type": "State", "name": "Kerala"}
+    ],
+    "knowsAbout": ["Casuarina trees", "Savukku maram", "Savukku kambam", "Savukku kattai", "Sarugudu", "Gali mara", "Kattadi maram", "Casuarina poles", "Casuarina timber", "Casuarina plantation"],
+    "makesOffer": [
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Buying Casuarina trees from farmers"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Product", "name": "Casuarina poles"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Product", "name": "Casuarina wood logs"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Casuarina plantation consultation"}}
+    ],
+    "sameAs": ["https://wa.me/918300764008"]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Do you buy Casuarina trees from farmers?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. We buy matured Casuarina trees directly from farmers at fair market prices, and we take care of cutting, loading and transport."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do you sell Casuarina poles and wood?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. We sell Casuarina poles in multiple lengths and Casuarina wood logs for construction, scaffolding, fencing and commercial use. Bulk orders are welcome."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which states do you serve?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "We buy and sell Casuarina trees across Tamil Nadu, Andhra Pradesh, Karnataka and Kerala."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How can I sell my Casuarina trees?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Fill in the enquiry form on this page, or call / WhatsApp +91 83007 64008 with your land location, acreage and tree age. We visit the field, give you a fair price and handle the harvest and transport."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is Kuppana Traders a registered business?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Kuppana Traders is a government registered MSME (UDYAM TN-31-0087934) with GSTIN 33EPMPR7651D1ZL."
+        }
+      }
+    ]
+  }
+  </script>
 </head>
-<body id="top">
+<body>
+
   <!-- Navbar -->
-  <nav>
-    <div class="logo">
-      <img src="IMG-20251105-WA0012.jpg" class="rounded-full mb-6 profile-image alt="Kuppana Traders Logo" />
-      <h1>Kuppana Traders</h1>
+  <nav class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Kuppana Traders home">
+        <span class="brand-logo"><img src="logo.png" alt="Kuppana Traders" /></span>
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#process">How It Works</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#enquiry" class="nav-cta"><i class="fa-solid fa-file-pen"></i>&nbsp; Sell Your Trees</a></li>
+      </ul>
     </div>
-    <div class="menu-icon" id="menu">&#9776;</div>
-    <ul id="navLinks">
-      <li><a href="#about">About</a></li>
-      <li><a href="#services">Services</a></li>
-      <li><a href="#gallery">Gallery</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
   </nav>
 
-    <!-- Hero -->
-  <header style="
-      background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.55)),
-                  url('https://images.unsplash.com/photo-1597092922300-cd6f9a7a0488?auto=format&fit=crop&w=1600&q=80')
-                  center/cover no-repeat;
-      height: 85vh; display: flex; flex-direction: column;
-      justify-content: center; align-items: center;
-      color: white; text-align: center; padding: 20px;
-      position: relative; overflow: hidden;">
-    <div class="hero-content">
-      <h2 style="font-size: 3rem; margin-bottom: 15px; text-transform: uppercase; font-weight: 700; letter-spacing: 2px;">
-        Casuarina Tree Dealers
-      </h2>
-      <p class="subtitle" style="font-size: 1.4rem; margin-bottom: 20px; font-weight: 300;">
-        Your Trusted Partner in Sustainable Timber Trading
-      </p>
-      <p style="font-size: 1.2rem; max-width: 700px; margin-bottom: 30px; font-weight: 400;">
-        Trusted Government Registered Timber Traders | UDYAM Reg. No: TN-31-0087934
-      </p>
-      <div class="hero-features" style="display: flex; justify-content: center; gap: 30px; margin-bottom: 35px; flex-wrap: wrap;">
-        <div class="feature" style="display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,0.1); padding: 10px 20px; border-radius: 30px; backdrop-filter: blur(5px);">
-          <i class="fas fa-leaf" style="font-size: 1.5rem; color: #25D366;"></i>
-          <span>Sustainable Practices</span>
+  <!-- Hero -->
+  <header class="hero" id="top">
+    <div class="container">
+      <div>
+        <div class="tags">
+          <div class="tag"><span class="dot"></span> MSME (UDYAM): <b>TN-31-0087934</b></div>
+          <div class="tag"><i class="fa-solid fa-file-invoice"></i> GSTIN: <b>33EPMPR7651D1ZL</b></div>
         </div>
-        <div class="feature" style="display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,0.1); padding: 10px 20px; border-radius: 30px; backdrop-filter: blur(5px);">
-          <i class="fas fa-handshake" style="font-size: 1.5rem; color: #25D366;"></i>
-          <span>Fair Trade</span>
+        <h1>Casuarina Trees, <span class="hl">Traded</span> with Trust.</h1>
+        <p class="lead">
+          We buy matured Casuarina trees from farmers at fair market prices and sell quality Casuarina poles, wood and timber across Tamil Nadu, Andhra Pradesh, Karnataka and Kerala.
+        </p>
+        <div class="hero-actions">
+          <a href="#enquiry" class="btn btn-lime"><i class="fa-solid fa-file-pen"></i> Get a Free Quote</a>
+          <a href="https://wa.me/918300764008" target="_blank" rel="noopener" class="btn btn-wa"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+          <a href="tel:+918300764008" class="btn btn-ghost"><i class="fa-solid fa-phone"></i> Call Now</a>
         </div>
-        <div class="feature" style="display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,0.1); padding: 10px 20px; border-radius: 30px; backdrop-filter: blur(5px);">
-          <i class="fas fa-award" style="font-size: 1.5rem; color: #25D366;"></i>
-          <span>Government Registered</span>
+        <div class="hero-points">
+          <span><i class="fa-solid fa-leaf"></i> Sustainable Practices</span>
+          <span><i class="fa-solid fa-handshake"></i> Fair Trade</span>
+          <span><i class="fa-solid fa-truck"></i> Cutting &amp; Transport</span>
         </div>
       </div>
-      <a href="#about" class="hero-btn" style="background: linear-gradient(45deg, #25D366, #128C7E); color: #fff; padding: 15px 35px; border-radius: 50px;
-        text-decoration: none; font-weight: bold; font-size: 1.1rem; transition: all 0.3s ease-in-out; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
-        Discover More
-      </a>
+
+      <div class="collage" aria-hidden="true">
+        <div class="ph p1"><img src="images/casuarina-rows.jpg" alt="" /></div>
+        <div class="ph p2"><img src="IMG-20251105-WA0014.jpg" alt="" /></div>
+        <div class="chip"><i class="fa-solid fa-tree"></i><div><strong>Field to Yard</strong>Buy &middot; Harvest &middot; Supply</div></div>
+        <div class="spin-badge">
+          <svg viewBox="0 0 200 200">
+            <defs><path id="circ" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0" /></defs>
+            <circle cx="100" cy="100" r="98" fill="#072a20" />
+            <text fill="#fff" font-family="Montserrat, sans-serif" font-weight="700" font-size="17" letter-spacing="5">
+              <textPath href="#circ">GOVT REGISTERED • TIMBER TRADER • </textPath>
+            </text>
+          </svg>
+          <div class="core"><img src="logo-mark.png" alt="" /></div>
+        </div>
+      </div>
+    </div>
+    <div class="wave">
+      <svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path fill="#f7f9f4" d="M0,60 C240,100 420,10 720,40 C1020,70 1200,20 1440,50 L1440,90 L0,90 Z"/></svg>
     </div>
   </header>
 
+  <!-- Ticker -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>Buy &amp; Sell</span><span>Casuarina Trees</span><span>Tamil Nadu</span><span>Casuarina Poles</span><span>Andhra Pradesh</span><span>Casuarina Wood</span><span>Karnataka</span><span>Fair Prices</span><span>Kerala</span><span>Direct from Farmers</span>
+      <span>Buy &amp; Sell</span><span>Casuarina Trees</span><span>Tamil Nadu</span><span>Casuarina Poles</span><span>Andhra Pradesh</span><span>Casuarina Wood</span><span>Karnataka</span><span>Fair Prices</span><span>Kerala</span><span>Direct from Farmers</span>
+    </div>
+  </div>
+
+  <!-- Trust -->
+  <section class="trust">
+    <div class="container trust-grid">
+      <div class="trust-item reveal"><div class="ic"><i class="fa-solid fa-award"></i></div><strong>Govt. Registered</strong><span>MSME / UDYAM certified &amp; GST registered</span></div>
+      <div class="trust-item reveal"><div class="ic"><i class="fa-solid fa-seedling"></i></div><strong>Direct from Farmers</strong><span>Best market price for matured trees</span></div>
+      <div class="trust-item reveal"><div class="ic"><i class="fa-solid fa-truck-ramp-box"></i></div><strong>End-to-End Support</strong><span>Cutting, loading &amp; transport</span></div>
+      <div class="trust-item reveal"><div class="ic"><i class="fa-solid fa-location-dot"></i></div><strong>Across South India</strong><span>Tamil Nadu, Andhra Pradesh, Karnataka &amp; Kerala</span></div>
+    </div>
+  </section>
 
   <!-- About -->
   <section id="about">
-    <h2>About Us</h2>
-    <div class="about-container">
-      <img src="IMG-20251105-WA0018.jpg" alt="Casuarina Trees" />
-      <div class="about-text">
-        <h3>Growing Trust, Trading Quality</h3>
-        <p>
-          <b>Kuppana Traders</b> is a government-recognized Casuarina tree dealer based in <b>Vanur (TK), Villupuram, Tamil Nadu</b>.
-          We specialize in connecting farmers, timber consumers, and industries with high-quality Casuarina trees.
-          Our business model promotes fair trade and sustainable forestry practices.
-        </p>
-        <div class="govt-tag">
-          <strong>MSME / UDYAM Certificate Number:</strong> TN-31-0087934<br />
-          Registered as a Government Registered Timber Trader.
+    <div class="container about-grid">
+      <div class="about-media reveal">
+        <div class="leaf-blob"></div>
+        <div class="big"><img src="images/casuarina-forest.jpg" alt="Tall Casuarina trees" loading="lazy" /></div>
+        <div class="small"><img src="images/casuarina-flower.jpg" alt="Casuarina branchlets in bloom" loading="lazy" /></div>
+        <div class="stamp">
+          <span class="lg"><img src="logo.png" alt="Kuppana Traders" /></span>
         </div>
-        <div class="founder">
-          <img src="IMG-20251105-WA0019.jpg" class="rounded-full mb-6 profile-image" alt="Founder" />
-          <div class="founder-info">
-            <h4>Founder: Rajesh Kuppusamy, MBA</h4>
-            <p>Entrepreneur | Visionary in Sustainable Forestry & Timber Trade</p>
+      </div>
+      <div class="about-text reveal">
+        <span class="eyebrow">About Us</span>
+        <h2 class="section-title">Growing Trust, <em>Trading Quality</em></h2>
+        <p>
+          <b>Kuppana Traders</b> is a government-recognised Casuarina tree dealer based in <b>Vanur (TK), Villupuram, Tamil Nadu</b>.
+          We specialise in connecting farmers, timber consumers and industries with high-quality Casuarina trees.
+        </p>
+        <p>Our business model promotes fair trade and sustainable forestry practices, so that farmers get a fair price and buyers get dependable, quality timber.</p>
+        <ul class="about-list">
+          <li><i class="fa-solid fa-circle-check"></i> Fair, transparent pricing</li>
+          <li><i class="fa-solid fa-circle-check"></i> Harvest &amp; transport support</li>
+          <li><i class="fa-solid fa-circle-check"></i> Quality poles &amp; timber</li>
+          <li><i class="fa-solid fa-circle-check"></i> Plantation guidance</li>
+        </ul>
+        <div class="cert">
+          <span class="ci"><i class="fa-solid fa-certificate"></i></span>
+          <div>
+            <small>MSME / UDYAM Certificate Number</small>
+            <strong>TN-31-0087934</strong>
+            <small class="gst">GSTIN</small>
+            <strong>33EPMPR7651D1ZL</strong>
+            <small>Registered as a Government Registered Timber Trader</small>
           </div>
         </div>
       </div>
@@ -220,83 +817,728 @@
   </section>
 
   <!-- Services -->
-  <section id="services">
-    <h2>Our Services</h2>
-    <div class="services">
-      <div class="card">
-        <h3>🌳 Buy Casuarina Trees</h3>
-        <p>We buy matured Casuarina trees directly from farmers at the best market price with complete support for cutting and transport.</p>
+  <section id="services" class="services-sec">
+    <div class="container">
+      <div class="center reveal">
+        <span class="eyebrow">What We Do</span>
+        <h2 class="section-title">Our <em>Services</em></h2>
+        <p class="section-lead">Whether you grow Casuarina or need it for your business, we handle the trade from field to delivery.</p>
       </div>
-      <div class="card">
-        <h3>🪵 Sell Casuarina Timber</h3>
-        <p>We supply premium quality Casuarina wood and poles for commercial and construction purposes across Tamil Nadu.</p>
+      <div class="services">
+        <div class="card reveal">
+          <div class="media"><div class="clip"><img src="images/casuarina-avenue.jpg" alt="Mature Casuarina trees" loading="lazy" /></div><span class="num">01</span><span class="icon"><i class="fa-solid fa-tree"></i></span></div>
+          <div class="body">
+            <h3>Buy Casuarina Trees</h3>
+            <p>We buy matured Casuarina trees directly from farmers at the best market price.</p>
+            <ul>
+              <li><i class="fa-solid fa-check"></i> On-field inspection &amp; valuation</li>
+              <li><i class="fa-solid fa-check"></i> Cutting and transport handled by us</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card reveal">
+          <div class="media"><div class="clip"><img src="IMG-20251105-WA0014.jpg" alt="Savukku kambam – Casuarina poles stacked at the yard" loading="lazy" /></div><span class="num">02</span><span class="icon"><i class="fa-solid fa-truck-field"></i></span></div>
+          <div class="body">
+            <h3>Sell Casuarina Timber</h3>
+            <p>Premium quality Casuarina wood and poles for commercial and construction use across South India.</p>
+            <ul>
+              <li><i class="fa-solid fa-check"></i> Poles &amp; logs in multiple lengths</li>
+              <li><i class="fa-solid fa-check"></i> Bulk orders welcome</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card reveal">
+          <div class="media"><div class="clip"><img src="images/casuarina-young-plantation.jpg" alt="Young Casuarina plantation" loading="lazy" /></div><span class="num">03</span><span class="icon"><i class="fa-solid fa-seedling"></i></span></div>
+          <div class="body">
+            <h3>Plantation Consultation</h3>
+            <p>Expert guidance on Casuarina cultivation, harvesting and profitable long-term farming methods.</p>
+            <ul>
+              <li><i class="fa-solid fa-check"></i> Planting &amp; spacing advice</li>
+              <li><i class="fa-solid fa-check"></i> Harvest timing guidance</li>
+            </ul>
+          </div>
+        </div>
       </div>
-      <div class="card">
-        <h3>🌱 Plantation Consultation</h3>
-        <p>We provide expert guidance on Casuarina cultivation, harvesting, and profitable long-term farming methods.</p>
+    </div>
+  </section>
+
+  <!-- Regions -->
+  <section id="regions">
+    <div class="container sv-grid">
+      <div class="sv-text reveal">
+        <span class="eyebrow">Where We Work</span>
+        <h2 class="section-title">Casuarina Buyer &amp; Seller <em>Across South India</em></h2>
+        <p>Kuppana Traders is a <b>Casuarina tree dealer</b> working with farmers and buyers in <b>Tamil Nadu, Andhra Pradesh, Karnataka and Kerala</b>. We are a trusted <b>buyer</b> for farmers who want to sell their trees, and a dependable <b>seller</b> for builders, contractors and industries who need poles and wood.</p>
+        <p>Have Casuarina trees ready for harvest? We visit your field, give a fair price and handle cutting and transport. Need poles or wood? We supply in bulk.</p>
+        <div class="products">
+          <div class="product"><i class="fa-solid fa-tree"></i><strong>Casuarina Trees</strong><span>Standing trees, bought from farmers</span></div>
+          <div class="product"><i class="fa-solid fa-grip-lines-vertical"></i><strong>Casuarina Poles</strong><span>Multiple lengths for construction</span></div>
+          <div class="product"><i class="fa-solid fa-cubes-stacked"></i><strong>Casuarina Wood</strong><span>Logs for commercial use</span></div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="states">
+          <div class="state"><h3>Tamil Nadu</h3><small>Buy &middot; Sell &middot; Harvest</small></div>
+          <div class="state"><h3>Andhra Pradesh</h3><small>Buy &middot; Sell &middot; Harvest</small></div>
+          <div class="state"><h3>Karnataka</h3><small>Buy &middot; Sell &middot; Harvest</small></div>
+          <div class="state"><h3>Kerala</h3><small>Buy &middot; Sell &middot; Harvest</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Casuarina -->
+  <section class="why">
+    <div class="container">
+      <div class="why-wrap reveal">
+        <span class="eyebrow">Why Casuarina</span>
+        <h2 class="section-title">A tree that rewards farmers and builders alike</h2>
+        <div class="why-grid">
+          <div class="why-item"><i class="fa-solid fa-gauge-high"></i><h4>Fast Growing</h4><p>Ready for harvest in just a few years, giving farmers quicker returns.</p></div>
+          <div class="why-item"><i class="fa-solid fa-ruler-vertical"></i><h4>Straight Poles</h4><p>Tall, straight stems ideal for scaffolding, fencing and construction.</p></div>
+          <div class="why-item"><i class="fa-solid fa-wind"></i><h4>Hardy &amp; Coastal</h4><p>Thrives in sandy and coastal soils and works well as a windbreak.</p></div>
+          <div class="why-item"><i class="fa-solid fa-recycle"></i><h4>Soil Friendly</h4><p>Fixes nitrogen naturally, helping improve the land it grows on.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section id="process">
+    <div class="container">
+      <div class="center reveal">
+        <span class="eyebrow">For Farmers</span>
+        <h2 class="section-title">How Selling Your <em>Trees</em> Works</h2>
+        <p class="section-lead">A simple, transparent process from your first call to the final load.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><div class="n">1</div><h4>Send an Enquiry</h4><p>Fill in the enquiry form, call or WhatsApp us with your land location and acreage.</p></div>
+        <div class="step reveal"><div class="n">2</div><h4>Field Visit</h4><p>We inspect the trees and give you a fair, market-based price.</p></div>
+        <div class="step reveal"><div class="n">3</div><h4>Harvest &amp; Transport</h4><p>Our team takes care of cutting, loading and transport.</p></div>
+        <div class="step reveal"><div class="n">4</div><h4>Fair Payment</h4><p>You receive the agreed payment &mdash; no hidden deductions.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Enquiry -->
+  <section id="enquiry" class="enq-sec">
+    <div class="container">
+      <div class="center reveal">
+        <span class="eyebrow">Sell Your Trees</span>
+        <h2 class="section-title">Get a <em>Free Quote</em></h2>
+        <p class="section-lead">Tell us about your Casuarina plantation and mark the land on the map. We will call you back with a fair price.</p>
+      </div>
+      <div class="enq-card reveal">
+        <div class="enq-left">
+          <form class="enq-form" id="enqForm" novalidate>
+            <div class="fs">
+              <div class="fs-title"><span>1</span> Your details</div>
+              <div class="row2">
+                <div class="field" data-f="name">
+                  <label for="fName">Name</label>
+                  <div class="ctl"><i class="fa-solid fa-user"></i><input id="fName" name="name" type="text" maxlength="100" autocomplete="name" placeholder="Your name" /></div>
+                </div>
+                <div class="field" data-f="mobile">
+                  <label for="fMobile">Mobile number <em>*</em></label>
+                  <div class="ctl"><span class="pre">+91</span><input id="fMobile" name="mobile" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national" placeholder="98765 43210" /></div>
+                  <div class="err"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="fs">
+              <div class="fs-title"><span>2</span> Land &amp; trees</div>
+              <div class="row2">
+                <div class="field" data-f="acres">
+                  <label for="fAcres">Land size <em>*</em></label>
+                  <div class="ctl"><i class="fa-solid fa-ruler-combined"></i><input id="fAcres" name="acres" type="number" min="0.1" step="0.1" inputmode="decimal" placeholder="e.g. 2.5" /><span class="suf">acres</span></div>
+                  <div class="err"></div>
+                </div>
+                <div class="field" data-f="age">
+                  <label for="fAge">Tree age <em>*</em></label>
+                  <div class="ctl"><i class="fa-solid fa-seedling"></i><input id="fAge" name="age" type="number" min="0" max="100" step="0.5" inputmode="decimal" placeholder="e.g. 4" /><span class="suf">years</span></div>
+                  <div class="err"></div>
+                </div>
+              </div>
+              <div class="field" data-f="amount">
+                <label for="fAmount">Quoting amount <em>*</em></label>
+                <div class="ctl"><span class="pre">₹</span><input id="fAmount" name="amount" type="text" inputmode="numeric" maxlength="15" autocomplete="off" placeholder="5,00,000" /></div>
+                <div class="amt-hint" id="amtHint">Example: <b>5 Lakhs</b> = ₹5,00,000</div>
+                <div class="err"></div>
+              </div>
+              <div class="field" data-f="address">
+                <label for="fAddress">Address <em>*</em></label>
+                <div class="ctl ta-ctl"><i class="fa-solid fa-house"></i><textarea id="fAddress" name="address" maxlength="500" placeholder="Village, Taluk, District, State"></textarea></div>
+                <div class="err"></div>
+              </div>
+            </div>
+
+            <div class="fs">
+              <div class="fs-title"><span>3</span> Land location <em>*</em></div>
+              <div class="field" data-f="loc">
+                <div class="loc-status" id="locStatus"><i class="fa-solid fa-map-pin"></i> <span>Not marked yet &mdash; search your village or tap your land on the map.</span></div>
+                <div class="err"></div>
+              </div>
+            </div>
+
+            <div class="hp" aria-hidden="true"><label>Website <input name="website" type="text" tabindex="-1" autocomplete="off" /></label></div>
+            <button type="submit" class="btn btn-wa submit-btn" id="enqSubmit"><i class="fa-solid fa-paper-plane"></i> Submit Enquiry</button>
+            <p class="privacy"><i class="fa-solid fa-shield-halved"></i> Your details are used only to contact you about this enquiry.</p>
+            <div class="form-msg" id="enqMsg" role="status"></div>
+          </form>
+
+          <div class="enq-done" id="enqDone" hidden>
+            <div class="done-ic"><i class="fa-solid fa-check"></i></div>
+            <h3>Thank you<span id="doneName"></span>!</h3>
+            <p>Your enquiry has been received. We will call you on <b id="doneMobile"></b> soon.</p>
+            <button type="button" class="btn btn-dark-outline" id="enqAgain"><i class="fa-solid fa-plus"></i> Submit another enquiry</button>
+          </div>
+        </div>
+
+        <div class="enq-map">
+          <div id="pickMap" aria-label="Map to mark land location"></div>
+          <div class="map-top">
+            <form class="map-search" id="mapSearch" role="search">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input id="mapQ" type="search" placeholder="Search village or town…" autocomplete="off" />
+              <button type="submit">Go</button>
+            </form>
+            <button type="button" class="map-pill loc-btn" id="myLoc"><i class="fa-solid fa-location-crosshairs"></i> My Location</button>
+          </div>
+          <div class="coords" id="coords"><i class="fa-solid fa-hand-pointer"></i> Tap on your land to drop a pin</div>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- Gallery -->
-  <section id="gallery">
-    <h2>Gallery</h2>
-    <div class="gallery">
-      <div class="gallery-item">
-        <img src="IMG-20251105-WA0013.jpg" />
-        <div class="gallery-caption">Healthy Casuarina Plantation</div>
+  <section id="gallery" class="gallery-sec">
+    <div class="container">
+      <div class="center reveal">
+        <span class="eyebrow">Gallery</span>
+        <h2 class="section-title">From <em>Plantation</em> to Yard</h2>
+        <p class="section-lead">Casuarina in nature, and the poles and timber we handle every day.</p>
       </div>
-      <div class="gallery-item">
-        <img src="IMG-20251105-WA0014.jpg" alt="Tree Logs" />
-        <div class="gallery-caption">Harvested Timber Logs</div>
+      <div class="tabs" role="tablist">
+        <button class="active" data-filter="all">All</button>
+        <button data-filter="nature">Casuarina Nature</button>
+        <button data-filter="yard">Our Yard</button>
       </div>
-      <div class="gallery-item">
-        <img src="IMG-20251105-WA0015.jpg" alt="Truck Loading" />
-        <div class="gallery-caption">Loading for Transport</div>
+      <div class="gallery" id="gallery-grid">
+        <figure class="g-item" data-kind="nature"><img src="images/casuarina-canopy.jpg" alt="Looking up through a Casuarina forest" loading="lazy" /><span class="kind">Nature</span><figcaption>Casuarina Canopy</figcaption></figure>
+        <figure class="g-item" data-kind="yard"><img src="IMG-20251105-WA0014.jpg" alt="Savukku kambam (Casuarina poles) at Kuppana Traders yard" loading="lazy" /><span class="kind">Our Yard</span><figcaption>Casuarina Poles at the Yard</figcaption></figure>
+        <figure class="g-item" data-kind="nature"><img src="images/casuarina-avenue.jpg" alt="Avenue of Casuarina trees" loading="lazy" /><span class="kind">Nature</span><figcaption>Casuarina Avenue</figcaption></figure>
+        <figure class="g-item" data-kind="yard"><img src="IMG-20251105-WA0016.jpg" alt="Savukku kattai – Casuarina wood logs at our yard" loading="lazy" /><span class="kind">Our Yard</span><figcaption>Wood Yard Collection</figcaption></figure>
+        <figure class="g-item" data-kind="nature"><img src="images/casuarina-flower.jpg" alt="Casuarina flowers on branchlets" loading="lazy" /><span class="kind">Nature</span><figcaption>Casuarina in Bloom</figcaption></figure>
+        <figure class="g-item" data-kind="yard"><img src="IMG-20251105-WA0013.jpg" alt="14 feet Savukku (Casuarina) wood poles" loading="lazy" /><span class="kind">Our Yard</span><figcaption>14 ft Casuarina Wood Logs</figcaption></figure>
+        <figure class="g-item" data-kind="nature"><img src="images/casuarina-young-plantation.jpg" alt="Young Casuarina plantation rows" loading="lazy" /><span class="kind">Nature</span><figcaption>Young Plantation</figcaption></figure>
+        <figure class="g-item" data-kind="yard"><img src="IMG-20251105-WA0015.jpg" alt="Harvested Casuarina timber logs" loading="lazy" /><span class="kind">Our Yard</span><figcaption>Harvested Timber Logs</figcaption></figure>
+        <figure class="g-item" data-kind="nature"><img src="images/casuarina-foliage.jpg" alt="Feathery Casuarina foliage" loading="lazy" /><span class="kind">Nature</span><figcaption>Feathery Foliage</figcaption></figure>
+        <figure class="g-item" data-kind="yard"><img src="IMG-20251105-WA0017.jpg" alt="Casuarina poles ready for loading" loading="lazy" /><span class="kind">Our Yard</span><figcaption>Ready for Loading</figcaption></figure>
+        <figure class="g-item" data-kind="nature"><img src="images/casuarina-rows.jpg" alt="Rows of Casuarina trunks" loading="lazy" /><span class="kind">Nature</span><figcaption>Straight Casuarina Trunks</figcaption></figure>
+        <figure class="g-item" data-kind="nature"><img src="IMG-20251105-WA0018.jpg" alt="Healthy Casuarina plantation" loading="lazy" /><span class="kind">Nature</span><figcaption>Healthy Casuarina Plantation</figcaption></figure>
       </div>
-      <div class="gallery-item">
-        <img src="IMG-20251105-WA0016.jpg" alt="Wood Yard" />
-        <div class="gallery-caption">Wood Yard Collection</div>
+    </div>
+  </section>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+    <button id="lbClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    <img id="lbImg" src="" alt="" />
+    <p id="lbCap"></p>
+  </div>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container">
+      <div class="center reveal">
+        <span class="eyebrow">FAQ</span>
+        <h2 class="section-title">Frequently Asked <em>Questions</em></h2>
       </div>
-      <div class="gallery-item">
-        <img src="IMG-20251105-WA0017.jpg" alt="Casuarina Field" />
-        <div class="gallery-caption">Casuarina Tree Field</div>
+      <div class="faq reveal">
+        <details open>
+          <summary><span>Do you buy Casuarina trees from farmers?</span></summary>
+          <p>Yes. We buy matured Casuarina trees directly from farmers at fair market prices, and we take care of cutting, loading and transport.</p>
+        </details>
+        <details>
+          <summary><span>Do you sell Casuarina poles and wood?</span></summary>
+          <p>Yes. We sell Casuarina poles in multiple lengths and Casuarina wood logs for construction, scaffolding, fencing and commercial use. Bulk orders are welcome.</p>
+        </details>
+        <details>
+          <summary><span>Which states do you serve?</span></summary>
+          <p>We buy and sell Casuarina trees across Tamil Nadu, Andhra Pradesh, Karnataka and Kerala.</p>
+        </details>
+        <details>
+          <summary><span>How can I sell my Casuarina trees?</span></summary>
+          <p>Fill in the enquiry form on this page, or call / WhatsApp <a href="tel:+918300764008">+91 83007 64008</a> with your land location, acreage and tree age. We visit the field, give you a fair price and handle the harvest and transport.</p>
+        </details>
+        <details>
+          <summary><span>Is Kuppana Traders a registered business?</span></summary>
+          <p>Yes. Kuppana Traders is a government registered MSME (UDYAM TN-31-0087934) with GSTIN 33EPMPR7651D1ZL.</p>
+        </details>
       </div>
     </div>
   </section>
 
   <!-- Contact -->
   <section id="contact">
-    <h2>Contact Us</h2>
-    <div class="contact-info">
-      <p>📍 84, Pillaiyar Kovil Street, Koraikani, Vanur (TK), Villupuram, Tamil Nadu</p>
-      <p>📞 <a href="tel:+918300764008">+91 8300764008</a></p>
-      <p>📧 <a href="mailto:kuppanatraderss@gmail.com">kuppanatraderss@gmail.com</a></p>
-      <p>💬 <a href="https://wa.me/918300764008" target="_blank">Message Us on WhatsApp</a></p>
+    <div class="container">
+      <div class="center reveal">
+        <span class="eyebrow">Contact</span>
+        <h2 class="section-title">Let's Talk <em>Casuarina</em></h2>
+        <p class="section-lead">Selling trees or buying timber? Reach out and we'll get back to you quickly.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-cards reveal">
+          <a class="c-card" href="tel:+918300764008">
+            <span class="ic"><i class="fa-solid fa-phone"></i></span>
+            <span><small>Call us</small><strong>+91 83007 64008</strong></span>
+          </a>
+          <a class="c-card" href="https://wa.me/918300764008" target="_blank" rel="noopener">
+            <span class="ic"><i class="fa-brands fa-whatsapp"></i></span>
+            <span><small>WhatsApp</small><strong>Message us on WhatsApp</strong></span>
+          </a>
+          <a class="c-card" href="mailto:kuppanatraderss@gmail.com">
+            <span class="ic"><i class="fa-solid fa-envelope"></i></span>
+            <span><small>Email</small><strong>kuppanatraderss@gmail.com</strong></span>
+          </a>
+          <div class="c-card">
+            <span class="ic"><i class="fa-solid fa-location-dot"></i></span>
+            <span><small>Address</small><strong>84, Pillaiyar Kovil Street, Koraikeni, Vanur (TK), Villupuram, Tamil Nadu &ndash; 605501</strong></span>
+          </div>
+        </div>
+        <div class="map reveal">
+          <div id="officeMap" role="img" aria-label="Map showing Kuppana Traders at Koraikeni, Vanur"></div>
+          <div class="map-card">
+            <div class="mc-text"><strong>Kuppana Traders</strong><span>Koraikeni, Vanur (TK), Villupuram &ndash; 605501</span></div>
+            <div class="mc-btns">
+              <a class="mc-btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=12.0342423,79.6276741" target="_blank" rel="noopener" aria-label="Open in Google Maps"><i class="fa-solid fa-up-right-from-square"></i></a>
+              <a class="mc-btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=12.0342423,79.6276741" target="_blank" rel="noopener"><i class="fa-solid fa-diamond-turn-right"></i> Directions</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-band reveal">
+        <div>
+          <h3>Have matured Casuarina<br /><em>trees to sell?</em></h3>
+          <p>Get a fair price with cutting and transport taken care of.</p>
+        </div>
+        <a href="#enquiry" class="btn btn-lime"><i class="fa-solid fa-file-pen"></i> Send Enquiry</a>
+      </div>
     </div>
   </section>
 
   <!-- Footer -->
   <footer>
-    <p>© 2025 Kuppana Traders | Government Registered MSME | All Rights Reserved</p>
+    <div class="tree-line" aria-hidden="true">
+      <svg viewBox="0 0 1440 70" preserveAspectRatio="none"><path fill="#072a20" d="M0,70 L0,56 L11,40 L16,34 L21,40 L32,52 L44,38 L49,24 L54,38 L66,50 L74,46 L78,30 L82,46 L90,58 L99,38 L102,15 L106,38 L115,50 L128,38 L134,10 L140,38 L153,50 L161,44 L165,17 L169,44 L177,56 L185,39 L189,11 L193,39 L201,51 L215,38 L220,17 L226,38 L240,50 L254,41 L260,7 L266,41 L280,53 L294,38 L300,34 L306,38 L320,50 L334,44 L340,22 L346,44 L360,56 L368,38 L372,11 L375,38 L383,50 L397,40 L402,31 L408,40 L422,52 L433,40 L438,17 L442,40 L453,52 L467,42 L472,7 L478,42 L492,54 L506,40 L512,30 L517,40 L531,52 L540,41 L544,22 L547,41 L556,53 L568,46 L572,7 L577,46 L589,58 L597,38 L601,22 L605,38 L613,50 L623,46 L627,19 L631,46 L641,58 L653,43 L658,28 L664,43 L676,55 L689,45 L694,22 L699,45 L712,57 L724,41 L728,13 L733,41 L745,53 L754,41 L758,26 L763,41 L772,53 L780,42 L784,22 L788,42 L796,54 L809,43 L815,19 L821,43 L834,55 L847,39 L852,13 L857,39 L870,51 L879,44 L882,20 L886,44 L895,56 L904,43 L908,28 L913,43 L922,55 L931,45 L935,33 L939,45 L948,57 L960,39 L966,5 L971,39 L983,51 L997,43 L1002,22 L1008,43 L1022,55 L1033,43 L1038,26 L1043,43 L1054,55 L1067,45 L1072,22 L1078,45 L1091,57 L1099,39 L1103,30 L1107,39 L1115,51 L1126,39 L1130,19 L1134,39 L1145,51 L1153,42 L1156,27 L1160,42 L1168,54 L1182,45 L1188,25 L1194,45 L1208,57 L1219,44 L1224,26 L1228,44 L1239,56 L1251,45 L1256,4 L1260,45 L1272,57 L1284,39 L1288,9 L1293,39 L1305,51 L1318,41 L1324,5 L1329,41 L1342,53 L1353,41 L1358,8 L1362,41 L1373,53 L1385,45 L1390,16 L1395,45 L1407,57 L1415,45 L1419,9 L1423,45 L1431,57 L1443,42 L1448,21 L1453,42 L1465,54 L1440,70 Z"/></svg>
+    </div>
+    <div class="container">
+      <div class="foot-grid">
+        <div>
+          <a href="#top" class="brand">
+            <span class="brand-logo"><img src="logo.png" alt="Kuppana Traders" /></span>
+          </a>
+          <p class="foot-about">Government registered Casuarina tree dealers &mdash; buyer &amp; seller of Casuarina trees, poles and wood across Tamil Nadu, Andhra Pradesh, Karnataka and Kerala.</p>
+        </div>
+        <div>
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#process">How It Works</a></li>
+            <li><a href="#regions">Where We Work</a></li>
+            <li><a href="#enquiry">Sell Your Trees</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Reach Us</h5>
+          <ul>
+            <li><a href="tel:+918300764008"><i class="fa-solid fa-phone"></i>&nbsp; +91 83007 64008</a></li>
+            <li><a href="mailto:kuppanatraderss@gmail.com"><i class="fa-solid fa-envelope"></i>&nbsp; kuppanatraderss@gmail.com</a></li>
+            <li><i class="fa-solid fa-location-dot"></i>&nbsp; Koraikeni, Vanur (TK), Villupuram</li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>&copy; <span id="year">2025</span> Kuppana Traders. All rights reserved.</span>
+        <span>UDYAM TN-31-0087934 &middot; GSTIN 33EPMPR7651D1ZL &middot; <a href="#admin">Admin</a></span>
+      </div>
+    </div>
   </footer>
 
-  <!-- Floating Buttons -->
-  <a href="https://wa.me/918300764008" target="_blank" class="whatsapp">💬</a>
-  <a href="#top" class="top-btn" id="backToTop">⬆️</a>
+  <!-- Admin (open with #admin) -->
+  <div class="admin" id="admin" aria-label="Admin">
+    <div class="admin-bar">
+      <div class="container">
+        <div class="ttl"><img src="logo.png" alt="Kuppana Traders" /><span>Enquiries Dashboard</span></div>
+        <div class="acts">
+          <button class="a-btn" id="aRefresh" hidden><i class="fa-solid fa-rotate"></i> Refresh</button>
+          <button class="a-btn" id="aLogout" hidden><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+          <a class="a-btn lime" href="#top" id="aClose"><i class="fa-solid fa-xmark"></i> Close</a>
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      <form class="login-box" id="loginForm">
+        <h2>Admin Login</h2>
+        <p>Sign in to view tree enquiries.</p>
+        <div class="field"><label for="aEmail">Email</label><input id="aEmail" type="email" autocomplete="username" required /></div>
+        <div class="field"><label for="aPass">Password</label><input id="aPass" type="password" autocomplete="current-password" required /></div>
+        <button type="submit" class="btn btn-wa submit-btn" id="aLoginBtn"><i class="fa-solid fa-lock"></i> Login</button>
+        <div class="form-msg" id="aMsg" role="status"></div>
+      </form>
+      <div class="dash" id="dash">
+        <div class="stats">
+          <div class="stat"><small>Total Enquiries</small><strong id="sCount">0</strong></div>
+          <div class="stat"><small>Total Acres</small><strong id="sAcres">0</strong></div>
+          <div class="stat"><small>Avg. Tree Age</small><strong id="sAge">0</strong></div>
+          <div class="stat"><small>Latest</small><strong id="sLatest" style="font-size:1rem">–</strong></div>
+        </div>
+        <div class="dash-tools">
+          <input type="search" id="aSearch" placeholder="Search by name, mobile or address…" />
+        </div>
+        <div class="tbl-wrap">
+          <table class="enq">
+            <thead><tr><th>Date</th><th>Name</th><th>Mobile</th><th>Acres</th><th>Age (yrs)</th><th>Quoting Amount</th><th>Address</th><th>Location</th></tr></thead>
+            <tbody id="aRows"></tbody>
+          </table>
+          <div class="empty" id="aEmpty" hidden>No enquiries yet.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile action bar -->
+  <nav class="mbar" aria-label="Quick actions">
+    <a href="tel:+918300764008" class="m-call"><i class="fa-solid fa-phone"></i> Call</a>
+    <a href="https://wa.me/918300764008" target="_blank" rel="noopener" class="m-wa"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+    <a href="#enquiry" class="m-enq"><i class="fa-solid fa-file-pen"></i> Get Quote</a>
+  </nav>
+
+  <!-- Floating -->
+  <a href="https://wa.me/918300764008" target="_blank" rel="noopener" class="fab" aria-label="Chat on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+  <a href="#top" class="to-top" id="toTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></a>
 
   <script>
-    // Mobile menu toggle
-    const menuIcon = document.getElementById('menu');
+    // Mobile menu
+    const menuBtn = document.getElementById('menuBtn');
     const navLinks = document.getElementById('navLinks');
-    menuIcon.addEventListener('click', () => navLinks.classList.toggle('active'));
+    const setMenu = open => {
+      navLinks.classList.toggle('open', open);
+      menuBtn.setAttribute('aria-expanded', open);
+      menuBtn.innerHTML = open ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
+    };
+    menuBtn.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
 
-    // Back to top visibility
-    const topBtn = document.getElementById('backToTop');
-    window.addEventListener('scroll', () => {
-      if (window.scrollY > 400) topBtn.style.display = 'flex';
-      else topBtn.style.display = 'none';
+    // Nav style + back to top
+    const nav = document.getElementById('nav');
+    const toTop = document.getElementById('toTop');
+    const onScroll = () => {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+      toTop.classList.toggle('show', window.scrollY > 600);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // Reveal on scroll
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // Gallery filter
+    document.querySelectorAll('.tabs button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tabs button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.filter;
+        document.querySelectorAll('.g-item').forEach(it => it.classList.toggle('hide', f !== 'all' && it.dataset.kind !== f));
+      });
     });
+
+    // Lightbox
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    const lbCap = document.getElementById('lbCap');
+    document.querySelectorAll('.g-item').forEach(item => {
+      item.addEventListener('click', () => {
+        const img = item.querySelector('img');
+        lbImg.src = img.src; lbImg.alt = img.alt;
+        lbCap.textContent = item.querySelector('figcaption').textContent;
+        lb.classList.add('open');
+      });
+    });
+    const closeLb = () => lb.classList.remove('open');
+    document.getElementById('lbClose').addEventListener('click', closeLb);
+    lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+
+    /* ================= Enquiry ================= */
+    // Paste your Google Apps Script Web App URL here (see apps-script/Code.gs).
+    const ENQUIRY_API_URL = 'https://script.google.com/macros/s/AKfycbw0Pji9MJX9MjzBOAs_INCw8DZMiB9vwH1pNlsy8V_DcIWtoNRxxBj0MizhBf6b2xq5/exec';
+
+    const api = (payload) => fetch(ENQUIRY_API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    }).then(r => r.json());
+
+    let pickMap, pickMarker, picked = null;
+    const coordsEl = document.getElementById('coords');
+    const locStatus = document.getElementById('locStatus');
+    const field = n => document.querySelector(`.field[data-f="${n}"]`);
+    function setErr(n, msg) { const f = field(n); f.classList.add('invalid'); f.querySelector('.err').textContent = msg; }
+    function clearErr(n) { const f = field(n); if (f) f.classList.remove('invalid'); }
+
+    function setPoint(lat, lng, zoom) {
+      picked = { lat: +lat.toFixed(6), lng: +lng.toFixed(6) };
+      if (!pickMarker) {
+        pickMarker = L.marker([lat, lng], { draggable: true }).addTo(pickMap);
+        pickMarker.on('dragend', () => { const p = pickMarker.getLatLng(); setPoint(p.lat, p.lng); });
+      } else pickMarker.setLatLng([lat, lng]);
+      if (zoom) pickMap.setView([lat, lng], zoom);
+      coordsEl.innerHTML = '<i class="fa-solid fa-location-dot"></i> ' + picked.lat + ', ' + picked.lng + ' &middot; drag pin to adjust';
+      locStatus.className = 'loc-status ok';
+      locStatus.innerHTML = '<i class="fa-solid fa-circle-check"></i> <span>Location marked<small>' + picked.lat + ', ' + picked.lng + '</small></span>';
+      clearErr('loc');
+    }
+    function resetPoint() {
+      picked = null;
+      if (pickMarker) { pickMap.removeLayer(pickMarker); pickMarker = null; }
+      coordsEl.innerHTML = '<i class="fa-solid fa-hand-pointer"></i> Tap on your land to drop a pin';
+      locStatus.className = 'loc-status';
+      locStatus.innerHTML = '<i class="fa-solid fa-map-pin"></i> <span>Not marked yet &mdash; search your village or tap your land on the map.</span>';
+    }
+    function initPickMap() {
+      if (pickMap || !window.L) return;
+      pickMap = L.map('pickMap', { scrollWheelZoom: false }).setView([12.3, 78.6], 6);
+      const street = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap' });
+      const sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: 'Imagery &copy; Esri' });
+      sat.addTo(pickMap);
+      L.control.layers({ 'Satellite': sat, 'Map': street }, null, { position: 'bottomright' }).addTo(pickMap);
+      pickMap.on('click', e => setPoint(e.latlng.lat, e.latlng.lng));
+    }
+    const mapIO = new IntersectionObserver(es => {
+      if (es.some(e => e.isIntersecting)) { initPickMap(); if (pickMap) mapIO.disconnect(); }
+    }, { rootMargin: '300px' });
+    window.addEventListener('load', () => mapIO.observe(document.getElementById('pickMap')));
+
+    // Search a village / town and move the map there
+    document.getElementById('mapSearch').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      initPickMap();
+      const q = document.getElementById('mapQ').value.trim();
+      if (!q || !pickMap) return;
+      coordsEl.textContent = 'Searching…';
+      try {
+        const r = await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=in&q=' + encodeURIComponent(q));
+        const res = await r.json();
+        if (!res.length) { coordsEl.textContent = 'Place not found – try a nearby town.'; return; }
+        pickMap.setView([+res[0].lat, +res[0].lon], 15);
+        coordsEl.innerHTML = '<i class="fa-solid fa-hand-pointer"></i> Now tap on your land to drop a pin';
+      } catch (err) { coordsEl.textContent = 'Search failed – please zoom and tap on the map.'; }
+    });
+
+    document.getElementById('myLoc').addEventListener('click', () => {
+      initPickMap();
+      if (!navigator.geolocation) return alert('Location is not available on this device.');
+      coordsEl.textContent = 'Finding your location…';
+      navigator.geolocation.getCurrentPosition(
+        pos => setPoint(pos.coords.latitude, pos.coords.longitude, 17),
+        () => { coordsEl.textContent = 'Could not get location – please tap on the map.'; },
+        { enableHighAccuracy: true, timeout: 15000 }
+      );
+    });
+
+    // Amount: format in Indian style and show it in Lakhs / Crores below the box
+    const amtIn = document.getElementById('fAmount');
+    const amtHint = document.getElementById('amtHint');
+    const AMT_DEFAULT = 'Example: <b>5 Lakhs</b> = ₹5,00,000';
+    const short = x => String(+x.toFixed(2));
+    function inWords(n) {
+      if (n >= 1e7) return short(n / 1e7) + (n === 1e7 ? ' Crore' : ' Crores');
+      if (n >= 1e5) return short(n / 1e5) + (n === 1e5 ? ' Lakh' : ' Lakhs');
+      if (n >= 1e3) return short(n / 1e3) + ' Thousand';
+      return n + ' Rupees';
+    }
+    amtIn.addEventListener('input', () => {
+      const digits = amtIn.value.replace(/\D/g, '').replace(/^0+(?=\d)/, '').slice(0, 11);
+      amtIn.value = digits ? Number(digits).toLocaleString('en-IN') : '';
+      if (digits) {
+        amtHint.className = 'amt-hint live';
+        amtHint.innerHTML = '<i class="fa-solid fa-indian-rupee-sign"></i> <b>' + inWords(+digits) + '</b> = ₹' + Number(digits).toLocaleString('en-IN');
+      } else { amtHint.className = 'amt-hint'; amtHint.innerHTML = AMT_DEFAULT; }
+      clearErr('amount');
+    });
+    const mobIn = document.getElementById('fMobile');
+    mobIn.addEventListener('input', () => {
+      let d = mobIn.value.replace(/\D/g, '');
+      if (d.length > 10 && d.startsWith('91')) d = d.slice(2);
+      mobIn.value = d.slice(0, 10); clearErr('mobile');
+    });
+    ['acres', 'age', 'address'].forEach(n => field(n).querySelector('input,textarea').addEventListener('input', () => clearErr(n)));
+
+    const enqForm = document.getElementById('enqForm');
+    const enqMsg = document.getElementById('enqMsg');
+    const enqDone = document.getElementById('enqDone');
+    const showMsg = (el, text, ok) => { el.textContent = text; el.className = 'form-msg ' + (ok ? 'ok' : 'err'); };
+
+    enqForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      enqMsg.className = 'form-msg';
+      const data = Object.fromEntries(new FormData(enqForm).entries());
+      data.mobile = (data.mobile || '').replace(/\D/g, '');
+      data.amount = (data.amount || '').replace(/\D/g, '');
+      const bad = [];
+      if (!/^[6-9]\d{9}$/.test(data.mobile)) { setErr('mobile', 'Enter a valid 10-digit mobile number.'); bad.push('mobile'); }
+      if (!(+data.acres > 0)) { setErr('acres', 'Enter the land size in acres.'); bad.push('acres'); }
+      if (data.age === '' || +data.age < 0 || +data.age > 100) { setErr('age', 'Enter the tree age in years.'); bad.push('age'); }
+      if (!data.amount) { setErr('amount', 'Enter your quoting amount.'); bad.push('amount'); }
+      if (!data.address.trim()) { setErr('address', 'Enter the address of the land.'); bad.push('address'); }
+      if (!picked) { setErr('loc', 'Please mark your land on the map.'); bad.push('loc'); }
+      if (bad.length) {
+        const first = field(bad[0]);
+        first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        const inp = first.querySelector('input,textarea');
+        if (inp) inp.focus({ preventScroll: true });
+        return;
+      }
+      data.lat = picked.lat; data.lng = picked.lng;
+
+      const done = () => {
+        document.getElementById('doneName').textContent = data.name ? ', ' + data.name : '';
+        document.getElementById('doneMobile').textContent = '+91 ' + data.mobile;
+        enqForm.hidden = true; enqDone.hidden = false;
+        enqDone.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      };
+      if (!ENQUIRY_API_URL) {
+        // Not connected yet: send the details on WhatsApp instead.
+        const txt = `Casuarina Tree Enquiry\nName: ${data.name || '-'}\nMobile: +91 ${data.mobile}\nLand: ${data.acres} acres\nTree age: ${data.age} years\nQuoting amount: ₹${Number(data.amount).toLocaleString('en-IN')} (${inWords(+data.amount)})\nAddress: ${data.address}\nLocation: https://www.google.com/maps?q=${data.lat},${data.lng}`;
+        window.open('https://wa.me/918300764008?text=' + encodeURIComponent(txt), '_blank', 'noopener');
+        return done();
+      }
+      const btn = document.getElementById('enqSubmit');
+      btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending…';
+      try {
+        const res = await api({ action: 'submit', data });
+        if (!res.ok) throw new Error(res.error || 'Could not submit.');
+        done();
+      } catch (err) {
+        showMsg(enqMsg, (err.message || 'Something went wrong.') + ' You can also call +91 83007 64008.', false);
+      } finally { btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Submit Enquiry'; }
+    });
+    document.getElementById('enqAgain').addEventListener('click', () => {
+      enqForm.reset(); resetPoint();
+      amtHint.className = 'amt-hint'; amtHint.innerHTML = AMT_DEFAULT;
+      enqDone.hidden = true; enqForm.hidden = false;
+    });
+
+    // Office location map (Koraikeni)
+    let officeMap;
+    function initOfficeMap() {
+      if (officeMap || !window.L) return;
+      const here = [12.0342423, 79.6276741];
+      officeMap = L.map('officeMap', { scrollWheelZoom: false, dragging: !L.Browser.mobile, tap: false, zoomControl: true }).setView(here, 15);
+      const sat = L.layerGroup([
+        L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: 'Imagery &copy; Esri' }),
+        L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19 })
+      ]).addTo(officeMap);
+      const street = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap' });
+      L.control.layers({ 'Satellite': sat, 'Map': street }, null, { position: 'topright' }).addTo(officeMap);
+      const pin = L.divIcon({ className: '', html: '<div class="office-pin"><img src="logo-mark.png" alt="" /></div>', iconSize: [46, 46], iconAnchor: [23, 46] });
+      L.marker(here, { icon: pin, title: 'Kuppana Traders' }).addTo(officeMap);
+    }
+    const officeIO = new IntersectionObserver(es => {
+      if (es.some(e => e.isIntersecting)) { initOfficeMap(); if (officeMap) officeIO.disconnect(); }
+    }, { rootMargin: '300px' });
+    window.addEventListener('load', () => officeIO.observe(document.getElementById('officeMap')));
+
+    /* ================= Admin ================= */
+    const adminEl = document.getElementById('admin');
+    const loginForm = document.getElementById('loginForm');
+    const dash = document.getElementById('dash');
+    const aMsg = document.getElementById('aMsg');
+    let creds = null, allRows = [];
+
+    function routeAdmin() {
+      const open = location.hash === '#admin';
+      adminEl.classList.toggle('open', open);
+      document.body.classList.toggle('admin-open', open);
+      if (open) document.title = 'Admin – Kuppana Traders';
+    }
+    window.addEventListener('hashchange', routeAdmin);
+    routeAdmin();
+
+    const fmtINR = n => (n === '' || n === null || isNaN(+n)) ? '–' : '₹' + Number(n).toLocaleString('en-IN');
+    const fmtDate = s => { const d = new Date(s); return isNaN(d) ? s : d.toLocaleString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }); };
+    const td = (text, cls) => { const c = document.createElement('td'); c.textContent = text; if (cls) c.className = cls; return c; };
+
+    function renderRows(rows) {
+      const body = document.getElementById('aRows');
+      body.replaceChildren();
+      document.getElementById('aEmpty').hidden = rows.length > 0;
+      rows.forEach(r => {
+        const tr = document.createElement('tr');
+        tr.append(td(fmtDate(r.submittedAt), 'num'), td(r.name || '–'));
+        const m = document.createElement('td'); m.className = 'num';
+        const a = document.createElement('a'); a.href = 'tel:' + r.mobile; a.textContent = r.mobile; m.append(a); tr.append(m);
+        tr.append(td(r.acres, 'num'), td(r.age, 'num'), td(fmtINR(r.amount), 'amt'), td(r.address));
+        const l = document.createElement('td');
+        const lat = Number(r.lat), lng = Number(r.lng);
+        if (isFinite(lat) && isFinite(lng)) {
+          const link = document.createElement('a');
+          link.className = 'loc-link'; link.target = '_blank'; link.rel = 'noopener';
+          link.href = 'https://www.google.com/maps?q=' + lat + ',' + lng;
+          link.innerHTML = '<i class="fa-solid fa-location-dot"></i> Open in Maps';
+          l.append(link);
+        } else l.textContent = '–';
+        tr.append(l);
+        body.append(tr);
+      });
+    }
+    function renderStats(rows) {
+      const acres = rows.reduce((s, r) => s + (+r.acres || 0), 0);
+      const ages = rows.filter(r => r.age !== '' && !isNaN(+r.age));
+      document.getElementById('sCount').textContent = rows.length;
+      document.getElementById('sAcres').textContent = acres.toLocaleString('en-IN', { maximumFractionDigits: 1 });
+      document.getElementById('sAge').textContent = ages.length ? (ages.reduce((s, r) => s + +r.age, 0) / ages.length).toFixed(1) + ' yrs' : '–';
+      document.getElementById('sLatest').textContent = rows[0] ? fmtDate(rows[0].submittedAt) : '–';
+    }
+    async function loadEnquiries() {
+      const res = await api({ action: 'list', email: creds.email, password: creds.password });
+      if (!res.ok) throw new Error(res.error || 'Login failed.');
+      allRows = res.rows || [];
+      renderStats(allRows); renderRows(allRows);
+    }
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!ENQUIRY_API_URL) return showMsg(aMsg, 'Enquiry storage is not connected yet (set ENQUIRY_API_URL).', false);
+      const btn = document.getElementById('aLoginBtn'); btn.disabled = true;
+      creds = { email: document.getElementById('aEmail').value.trim(), password: document.getElementById('aPass').value };
+      try {
+        await loadEnquiries();
+        loginForm.hidden = true; dash.classList.add('show');
+        document.getElementById('aRefresh').hidden = false; document.getElementById('aLogout').hidden = false;
+        document.getElementById('aPass').value = '';
+      } catch (err) { creds = null; showMsg(aMsg, err.message, false); }
+      finally { btn.disabled = false; }
+    });
+    document.getElementById('aRefresh').addEventListener('click', () => loadEnquiries().catch(err => alert(err.message)));
+    document.getElementById('aLogout').addEventListener('click', () => {
+      creds = null; allRows = []; renderRows([]);
+      dash.classList.remove('show'); loginForm.hidden = false; aMsg.className = 'form-msg';
+      document.getElementById('aRefresh').hidden = true; document.getElementById('aLogout').hidden = true;
+    });
+    document.getElementById('aSearch').addEventListener('input', (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      renderRows(!q ? allRows : allRows.filter(r => [r.name, r.mobile, r.address].join(' ').toLowerCase().includes(q)));
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
   </script>
 </body>
 </html>
