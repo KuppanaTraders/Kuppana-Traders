@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <script>document.documentElement.className += ' js';</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Casuarina Tree Dealers – Buy &amp; Sell Casuarina Trees, Poles &amp; Wood | Kuppana Traders</title>
   <meta name="description" content="Kuppana Traders – Casuarina tree dealers. We buy Casuarina trees from farmers and sell Casuarina poles and wood across Tamil Nadu, Andhra Pradesh, Karnataka &amp; Kerala. Fair prices, harvest &amp; transport support. Call +91 83007 64008." />
@@ -602,8 +603,9 @@
     @media (max-width: 760px) { .stats { grid-template-columns: repeat(2, 1fr); } .admin-bar .ttl span { display: none; } }
 
     /* ---------- Reveal ---------- */
-    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s ease; }
-    .reveal.in { opacity: 1; transform: none; }
+    .js .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s ease; }
+    .js .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; transition: none; } }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .reveal { opacity: 1; transform: none; transition: none; }
@@ -934,7 +936,7 @@
         <h2 class="section-title">Get a <em>Free Quote</em></h2>
         <p class="section-lead">Tell us about your Casuarina plantation and mark the land on the map. We will call you back with a fair price.</p>
       </div>
-      <div class="enq-card reveal">
+      <div class="enq-card">
         <div class="enq-left">
           <form class="enq-form" id="enqForm" novalidate>
             <div class="fs">
@@ -1252,10 +1254,18 @@
     onScroll();
 
     // Reveal on scroll
-    const io = new IntersectionObserver(entries => {
-      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { threshold: 0.12 });
-    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+    // Fail-safe: if the observer is missing or never fires, everything is still shown.
+    const reveals = document.querySelectorAll('.reveal');
+    const showAll = () => reveals.forEach(el => el.classList.add('in'));
+    if ('IntersectionObserver' in window) {
+      let ioWorks = false;
+      const io = new IntersectionObserver(entries => {
+        ioWorks = true;
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { threshold: 0, rootMargin: '0px 0px -40px 0px' });
+      reveals.forEach(el => io.observe(el));
+      setTimeout(() => { if (!ioWorks) showAll(); }, 2500);
+    } else { showAll(); }
 
     // Gallery filter
     document.querySelectorAll('.tabs button').forEach(btn => {
@@ -1342,10 +1352,12 @@
     (mobileMQ.addEventListener ? mobileMQ.addEventListener('change', placeEnqMap) : mobileMQ.addListener(placeEnqMap));
     placeEnqMap();
 
-    const mapIO = new IntersectionObserver(es => {
-      if (es.some(e => e.isIntersecting)) { initPickMap(); if (pickMap) mapIO.disconnect(); }
-    }, { rootMargin: '300px' });
-    window.addEventListener('load', () => mapIO.observe(document.getElementById('pickMap')));
+    if ('IntersectionObserver' in window) {
+      const mapIO = new IntersectionObserver(es => {
+        if (es.some(e => e.isIntersecting)) { initPickMap(); if (pickMap) mapIO.disconnect(); }
+      }, { rootMargin: '300px' });
+      window.addEventListener('load', () => mapIO.observe(document.getElementById('pickMap')));
+    } else window.addEventListener('load', initPickMap);
 
     // Search a village / town and move the map there
     document.getElementById('mapSearch').addEventListener('submit', async (e) => {
@@ -1472,10 +1484,12 @@
       const pin = L.divIcon({ className: '', html: '<div class="office-pin"><img src="logo-mark.png" alt="" /></div>', iconSize: [46, 46], iconAnchor: [23, 46] });
       L.marker(here, { icon: pin, title: 'Kuppana Traders' }).addTo(officeMap);
     }
-    const officeIO = new IntersectionObserver(es => {
-      if (es.some(e => e.isIntersecting)) { initOfficeMap(); if (officeMap) officeIO.disconnect(); }
-    }, { rootMargin: '300px' });
-    window.addEventListener('load', () => officeIO.observe(document.getElementById('officeMap')));
+    if ('IntersectionObserver' in window) {
+      const officeIO = new IntersectionObserver(es => {
+        if (es.some(e => e.isIntersecting)) { initOfficeMap(); if (officeMap) officeIO.disconnect(); }
+      }, { rootMargin: '300px' });
+      window.addEventListener('load', () => officeIO.observe(document.getElementById('officeMap')));
+    } else window.addEventListener('load', initOfficeMap);
 
     /* ================= Admin ================= */
     const adminEl = document.getElementById('admin');
