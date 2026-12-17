@@ -25,8 +25,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,600&family=Montserrat:wght@600;700;800&family=Poppins:wght@300;400;500;600&family=Noto+Sans+Tamil:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.css" integrity="sha384-IKK988kZjVpx+y4Iqax/6yU7EVQx/sHewAKb/iqDCb9tCtgy25bGk5ZINDla9rgv" crossorigin="anonymous" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous" defer></script>
+  <script src="https://unpkg.com/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.js" integrity="sha384-TqJpQ0URK8MzCC4s3ekivmwQmVfay3oiXhBt/Vl5nViiMrO7+rdFTc5VKDeUuto8" crossorigin="anonymous" defer></script>
   <script src="https://cdn.counter.dev/script.js" data-id="ce4bfea6-04c9-44d1-beb1-ce9bcd51b0fa" data-utcoffset="6"></script>
   <style>
     :root {
@@ -530,7 +532,7 @@
     .btn-dark-outline { border: 1.5px solid var(--emerald); color: var(--emerald); background: transparent; cursor: pointer; font: inherit; font-weight: 600; }
     .enq-map { position: relative; z-index: 0; isolation: isolate; min-height: 600px; background: #dfe8d8; }
     .enq-map #pickMap { position: absolute; inset: 0; }
-    .map-top { position: absolute; z-index: 500; top: 12px; left: 56px; right: 12px; display: flex; gap: 8px; flex-wrap: wrap; pointer-events: none; }
+    .map-top { position: absolute; z-index: 500; top: 12px; left: 12px; right: 12px; display: flex; gap: 8px; flex-wrap: wrap; pointer-events: none; }
     .map-top > * { pointer-events: auto; }
     .map-search { flex: 1; min-width: 200px; display: flex; align-items: center; gap: 8px; background: #fff; border-radius: 999px; padding: 4px 4px 4px 14px; box-shadow: 0 6px 16px rgba(0,0,0,.2); }
     .map-search i { color: var(--green); }
@@ -541,7 +543,11 @@
     .loc-btn i { color: var(--lime); }
     .coords { position: absolute; z-index: 500; left: 12px; bottom: 12px; background: rgba(7,42,32,.88); color: #fff; padding: 8px 14px; border-radius: 12px; font-size: .82rem; }
     .coords i { color: var(--lime); }
-    @media (max-width: 980px) { .enq-card { grid-template-columns: 1fr; } .enq-map { min-height: 440px; order: -1; } }
+    @media (max-width: 980px) {
+      .enq-card { grid-template-columns: 1fr; }
+      #mapSlot .enq-map { min-height: 360px; border-radius: 18px; overflow: hidden; margin-bottom: 12px; border: 1.5px solid var(--line); }
+      .map-top { left: 10px; right: 10px; top: 10px; }
+    }
     @media (max-width: 520px) { .enq-left { padding: 26px 18px; } .enq-form .row2 { grid-template-columns: 1fr; gap: 0; } }
 
     /* ---------- Mobile action bar ---------- */
@@ -976,6 +982,7 @@
             <div class="fs">
               <div class="fs-title"><span>3</span> Land location <em>*</em></div>
               <div class="field" data-f="loc">
+                <div id="mapSlot"></div>
                 <div class="loc-status" id="locStatus"><i class="fa-solid fa-map-pin"></i> <span>Not marked yet &mdash; search your village or tap your land on the map.</span></div>
                 <div class="err"></div>
               </div>
@@ -1315,13 +1322,26 @@
     }
     function initPickMap() {
       if (pickMap || !window.L) return;
-      pickMap = L.map('pickMap', { scrollWheelZoom: false }).setView([12.3, 78.6], 6);
+      pickMap = L.map('pickMap', { scrollWheelZoom: false, zoomControl: false, gestureHandling: true }).setView([12.3, 78.6], 6);
+      L.control.zoom({ position: 'bottomright' }).addTo(pickMap);
       const street = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap' });
       const sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: 'Imagery &copy; Esri' });
       sat.addTo(pickMap);
       L.control.layers({ 'Satellite': sat, 'Map': street }, null, { position: 'bottomright' }).addTo(pickMap);
       pickMap.on('click', e => setPoint(e.latlng.lat, e.latlng.lng));
     }
+    const enqMapEl = document.querySelector('.enq-map');
+    const enqCard = document.querySelector('.enq-card');
+    const mapSlot = document.getElementById('mapSlot');
+    const mobileMQ = window.matchMedia('(max-width: 980px)');
+    function placeEnqMap() {
+      const target = mobileMQ.matches ? mapSlot : enqCard;
+      if (enqMapEl.parentElement !== target) target.appendChild(enqMapEl);
+      if (pickMap) setTimeout(() => pickMap.invalidateSize(), 60);
+    }
+    (mobileMQ.addEventListener ? mobileMQ.addEventListener('change', placeEnqMap) : mobileMQ.addListener(placeEnqMap));
+    placeEnqMap();
+
     const mapIO = new IntersectionObserver(es => {
       if (es.some(e => e.isIntersecting)) { initPickMap(); if (pickMap) mapIO.disconnect(); }
     }, { rootMargin: '300px' });
@@ -1442,7 +1462,7 @@
     function initOfficeMap() {
       if (officeMap || !window.L) return;
       const here = [12.0342423, 79.6276741];
-      officeMap = L.map('officeMap', { scrollWheelZoom: false, dragging: !L.Browser.mobile, tap: false, zoomControl: true }).setView(here, 15);
+      officeMap = L.map('officeMap', { scrollWheelZoom: false, gestureHandling: true }).setView(here, 15);
       const sat = L.layerGroup([
         L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: 'Imagery &copy; Esri' }),
         L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19 })
